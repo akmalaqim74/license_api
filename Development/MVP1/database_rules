@@ -1,0 +1,370 @@
+# we wont use code to migrate, we will use script so just provide me the script
+# we are going to use supabase
+
+# Database Naming Rules and Conventions
+
+## Table Naming Conventions
+
+### Data Tables (Primary Business Entities)
+- **Prefix**: `dt_` (data table)
+- **Format**: `dt_[entity_name]`
+- **Examples**:
+  - `dt_user` - User accounts and profiles
+  - `dt_order` - Customer orders
+  - `dt_reservation` - Table reservations
+  - `dt_branch` - Restaurant branches
+  - `dt_menu_item` - Menu items
+  - `dt_branch_table` - Physical tables in branches
+
+### Lookup Tables (Reference Data)
+- **Prefix**: `lt_` (lookup table)
+- **Format**: `lt_[reference_name]`
+- **Examples**:
+  - `lt_status` - Status values (order status, reservation status, etc.)
+  - `lt_menu_category` - Menu categories
+  - `lt_payment_method` - Payment method types
+  - `lt_user_role` - User role definitions
+
+### Junction/Relationship Tables
+- **Prefix**: `dt_` (treated as data tables)
+- **Format**: `dt_[entity1]_[entity2]`
+- **Examples**:
+  - `dt_user_address` - User addresses
+  - `dt_order_item` - Order line items
+  - `dt_branch_menu_item` - Branch-specific menu availability
+  - `dt_user_payment_method` - Saved user payment methods
+  - `dt_user_favorite` - User favorite menu items
+
+## Column Naming Conventions
+
+### Primary Keys
+- **Data Tables**: `guid` (UUID type) - UUID PRIMARY KEY DEFAULT uuid_generate_v4()
+- **Lookup Tables**: `id` (Integer type) - SERIAL PRIMARY KEY or INTEGER PRIMARY KEY AUTOINCREMENT
+- **Examples**: 
+  - Data tables: `dt_user.guid`, `dt_order.guid`
+  - Lookup tables: `lt_status.id`, `lt_menu_category.id`
+
+### Foreign Keys
+- **To Data Tables**: `[referenced_table_name]_guid` (UUID type)
+- **To Lookup Tables**: `[referenced_table_name]_id` (Integer type)
+- **Remove prefixes**: Remove `dt_` or `lt_` from referenced table name
+- **Examples**:
+  - `user_guid` - References `dt_user.guid` (UUID)
+  - `branch_guid` - References `dt_branch.guid` (UUID)
+  - `order_guid` - References `dt_order.guid` (UUID)
+  - `menu_item_guid` - References `dt_menu_item.guid` (UUID)
+  - `status_id` - References `lt_status.id` (Integer)
+  - `menu_category_id` - References `lt_menu_category.id` (Integer)
+
+### Standard Columns
+- **Created timestamp**: `created_at` (TIMESTAMP WITH TIME ZONE DEFAULT NOW())
+- **Updated timestamp**: `updated_at` (TIMESTAMP WITH TIME ZONE DEFAULT NOW())
+- **Soft delete flag**: `is_deleted` (BOOLEAN DEFAULT FALSE)
+- **Active status**: `is_active` (BOOLEAN DEFAULT TRUE)
+- **Sort order**: `sort_order` (INTEGER DEFAULT 0)
+
+### Column Naming Rules
+- Use **snake_case** for all column names
+- Use descriptive names: `first_name`, `last_name`, `phone_number`
+- Boolean columns start with `is_` or `has_`: `is_verified`, `has_delivery`
+- Date/time columns end with appropriate suffix: `_at`, `_date`, `_time`
+- JSON columns end with `_data` or `_info`: `customization_data`, `payment_info`
+
+## Complete Table Structure
+
+### Core Data Tables
+
+#### dt_user
+```sql
+CREATE TABLE dt_user (
+    guid UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    email VARCHAR(255) UNIQUE NOT NULL,
+    phone_number VARCHAR(20) UNIQUE NOT NULL,
+    password_hash VARCHAR(255) NOT NULL,
+    first_name VARCHAR(100) NOT NULL,
+    last_name VARCHAR(100) NOT NULL,
+    profile_picture_url TEXT,
+    is_email_verified BOOLEAN DEFAULT FALSE,
+    is_phone_verified BOOLEAN DEFAULT FALSE,
+    status_id INTEGER REFERENCES lt_status(id),
+    preferences_data JSONB,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
+    updated_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
+    is_deleted BOOLEAN DEFAULT FALSE
+);
+```
+
+#### dt_user_address
+```sql
+CREATE TABLE dt_user_address (
+    guid UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    user_guid UUID NOT NULL REFERENCES dt_user(guid) ON DELETE CASCADE,
+    label VARCHAR(50) NOT NULL,
+    address_line1 VARCHAR(255) NOT NULL,
+    address_line2 VARCHAR(255),
+    city VARCHAR(100) NOT NULL,
+    state VARCHAR(100) NOT NULL,
+    postal_code VARCHAR(10) NOT NULL,
+    country VARCHAR(50) DEFAULT 'Malaysia',
+    latitude DECIMAL(10, 8),
+    longitude DECIMAL(11, 8),
+    is_default BOOLEAN DEFAULT FALSE,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
+    updated_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
+    is_deleted BOOLEAN DEFAULT FALSE
+);
+```
+
+#### dt_branch
+```sql
+CREATE TABLE dt_branch (
+    guid UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    name VARCHAR(255) NOT NULL,
+    code VARCHAR(20) UNIQUE NOT NULL,
+    address VARCHAR(500) NOT NULL,
+    city VARCHAR(100) NOT NULL,
+    state VARCHAR(100) NOT NULL,
+    postal_code VARCHAR(10) NOT NULL,
+    phone_number VARCHAR(20) NOT NULL,
+    latitude DECIMAL(10, 8) NOT NULL,
+    longitude DECIMAL(11, 8) NOT NULL,
+    opening_hours_data JSONB NOT NULL,
+    is_active BOOLEAN DEFAULT TRUE,
+    supports_pickup BOOLEAN DEFAULT TRUE,
+    supports_reservations BOOLEAN DEFAULT TRUE,
+    max_reservation_days INTEGER DEFAULT 7,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
+    updated_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
+    is_deleted BOOLEAN DEFAULT FALSE
+);
+```
+
+#### dt_branch_table
+```sql
+CREATE TABLE dt_branch_table (
+    guid UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    branch_guid UUID NOT NULL REFERENCES dt_branch(guid) ON DELETE CASCADE,
+    table_number VARCHAR(10) NOT NULL,
+    capacity INTEGER NOT NULL,
+    qr_code VARCHAR(255) UNIQUE NOT NULL,
+    status_id INTEGER REFERENCES lt_status(id),
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
+    updated_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
+    is_deleted BOOLEAN DEFAULT FALSE,
+    UNIQUE(branch_guid, table_number)
+);
+```
+
+#### dt_menu_item
+```sql
+CREATE TABLE dt_menu_item (
+    guid UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    menu_category_id INTEGER NOT NULL REFERENCES lt_menu_category(id),
+    name VARCHAR(255) NOT NULL,
+    slug VARCHAR(255) UNIQUE NOT NULL,
+    description TEXT,
+    ingredients TEXT[],
+    allergens TEXT[],
+    price DECIMAL(10, 2) NOT NULL,
+    cost_price DECIMAL(10, 2),
+    images TEXT[],
+    is_available BOOLEAN DEFAULT TRUE,
+    is_popular BOOLEAN DEFAULT FALSE,
+    is_new BOOLEAN DEFAULT FALSE,
+    preparation_time INTEGER DEFAULT 15,
+    calories INTEGER,
+    spice_level INTEGER DEFAULT 0,
+    dietary_tags TEXT[],
+    customization_data JSONB,
+    sort_order INTEGER DEFAULT 0,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
+    updated_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
+    is_deleted BOOLEAN DEFAULT FALSE
+);
+```
+
+#### dt_branch_menu_item
+```sql
+CREATE TABLE dt_branch_menu_item (
+    guid UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    branch_guid UUID NOT NULL REFERENCES dt_branch(guid) ON DELETE CASCADE,
+    menu_item_guid UUID NOT NULL REFERENCES dt_menu_item(guid) ON DELETE CASCADE,
+    is_available BOOLEAN DEFAULT TRUE,
+    price_override DECIMAL(10, 2),
+    estimated_prep_time INTEGER,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
+    updated_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
+    is_deleted BOOLEAN DEFAULT FALSE,
+    UNIQUE(branch_guid, menu_item_guid)
+);
+```
+
+#### dt_order
+```sql
+CREATE TABLE dt_order (
+    guid UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    order_number VARCHAR(20) UNIQUE NOT NULL,
+    user_guid UUID REFERENCES dt_user(guid),
+    branch_guid UUID NOT NULL REFERENCES dt_branch(guid),
+    branch_table_guid UUID REFERENCES dt_branch_table(guid),
+    order_type VARCHAR(20) NOT NULL,
+    status_id INTEGER REFERENCES lt_status(id),
+    subtotal DECIMAL(10, 2) NOT NULL,
+    tax_amount DECIMAL(10, 2) NOT NULL,
+    total_amount DECIMAL(10, 2) NOT NULL,
+    payment_method VARCHAR(50) NOT NULL,
+    payment_status VARCHAR(20) DEFAULT 'pending',
+    payment_id VARCHAR(255),
+    customer_name VARCHAR(255) NOT NULL,
+    customer_phone VARCHAR(20) NOT NULL,
+    customer_email VARCHAR(255),
+    pickup_time TIMESTAMP WITH TIME ZONE,
+    special_instructions TEXT,
+    estimated_ready_time TIMESTAMP WITH TIME ZONE,
+    actual_ready_time TIMESTAMP WITH TIME ZONE,
+    completed_at TIMESTAMP WITH TIME ZONE,
+    cancelled_at TIMESTAMP WITH TIME ZONE,
+    cancellation_reason TEXT,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
+    updated_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
+    is_deleted BOOLEAN DEFAULT FALSE
+);
+```
+
+#### dt_order_item
+```sql
+CREATE TABLE dt_order_item (
+    guid UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    order_guid UUID NOT NULL REFERENCES dt_order(guid) ON DELETE CASCADE,
+    menu_item_guid UUID NOT NULL REFERENCES dt_menu_item(guid),
+    quantity INTEGER NOT NULL,
+    unit_price DECIMAL(10, 2) NOT NULL,
+    total_price DECIMAL(10, 2) NOT NULL,
+    customization_data JSONB,
+    special_instructions TEXT,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
+    is_deleted BOOLEAN DEFAULT FALSE
+);
+```
+
+#### dt_reservation
+```sql
+CREATE TABLE dt_reservation (
+    guid UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    reservation_number VARCHAR(20) UNIQUE NOT NULL,
+    user_guid UUID REFERENCES dt_user(guid),
+    branch_guid UUID NOT NULL REFERENCES dt_branch(guid),
+    branch_table_guid UUID NOT NULL REFERENCES dt_branch_table(guid),
+    customer_name VARCHAR(255) NOT NULL,
+    customer_phone VARCHAR(20) NOT NULL,
+    customer_email VARCHAR(255),
+    party_size INTEGER NOT NULL,
+    reservation_date DATE NOT NULL,
+    reservation_time TIME NOT NULL,
+    duration_minutes INTEGER DEFAULT 120,
+    status_id INTEGER REFERENCES lt_status(id),
+    special_requests TEXT,
+    qr_code VARCHAR(255) UNIQUE NOT NULL,
+    checked_in_at TIMESTAMP WITH TIME ZONE,
+    completed_at TIMESTAMP WITH TIME ZONE,
+    cancelled_at TIMESTAMP WITH TIME ZONE,
+    cancellation_reason TEXT,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
+    updated_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
+    is_deleted BOOLEAN DEFAULT FALSE
+);
+```
+
+#### dt_user_payment_method
+```sql
+CREATE TABLE dt_user_payment_method (
+    guid UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    user_guid UUID NOT NULL REFERENCES dt_user(guid) ON DELETE CASCADE,
+    type VARCHAR(20) NOT NULL,
+    provider VARCHAR(50) NOT NULL,
+    token VARCHAR(255) NOT NULL,
+    last_four VARCHAR(4),
+    brand VARCHAR(20),
+    expiry_month INTEGER,
+    expiry_year INTEGER,
+    is_default BOOLEAN DEFAULT FALSE,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
+    updated_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
+    is_deleted BOOLEAN DEFAULT FALSE
+);
+```
+
+#### dt_user_favorite
+```sql
+CREATE TABLE dt_user_favorite (
+    guid UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    user_guid UUID NOT NULL REFERENCES dt_user(guid) ON DELETE CASCADE,
+    menu_item_guid UUID NOT NULL REFERENCES dt_menu_item(guid) ON DELETE CASCADE,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
+    is_deleted BOOLEAN DEFAULT FALSE,
+    UNIQUE(user_guid, menu_item_guid)
+);
+```
+
+### Lookup Tables
+
+#### lt_status
+```sql
+CREATE TABLE lt_status (
+    id SERIAL PRIMARY KEY,
+    category VARCHAR(50) NOT NULL, -- 'order', 'reservation', 'user', 'table'
+    code VARCHAR(50) NOT NULL,
+    name VARCHAR(100) NOT NULL,
+    description TEXT,
+    sort_order INTEGER DEFAULT 0,
+    is_active BOOLEAN DEFAULT TRUE,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
+    updated_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
+    UNIQUE(category, code)
+);
+```
+
+#### lt_menu_category
+```sql
+CREATE TABLE lt_menu_category (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    slug VARCHAR(100) UNIQUE NOT NULL,
+    description TEXT,
+    image_url TEXT,
+    sort_order INTEGER DEFAULT 0,
+    is_active BOOLEAN DEFAULT TRUE,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
+    updated_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
+    is_deleted BOOLEAN DEFAULT FALSE
+);
+```
+
+## Index Naming Conventions
+
+### Index Naming Format
+- **Primary Key**: `pk_[table_name]` (automatically created)
+- **Foreign Key**: `fk_[table_name]_[referenced_table]`
+- **Unique**: `uk_[table_name]_[column_name(s)]`
+- **Regular Index**: `ix_[table_name]_[column_name(s)]`
+
+```
+
+## Data Type Standards
+
+### Common Data Types
+- **UUID**: `UUID` with `DEFAULT uuid_generate_v4()`
+- **Strings**: `VARCHAR(n)` for limited length, `TEXT` for unlimited
+- **Numbers**: `INTEGER` for whole numbers, `DECIMAL(10,2)` for currency
+- **Booleans**: `BOOLEAN` with appropriate defaults
+- **Timestamps**: `TIMESTAMP WITH TIME ZONE`
+- **JSON**: `JSONB` for better performance
+- **Arrays**: `TEXT[]` for string arrays
+
+### Malaysian-Specific Considerations
+- **Phone numbers**: `VARCHAR(20)` to accommodate Malaysian formats (+60123456789)
+- **Postal codes**: `VARCHAR(10)` for Malaysian postal codes
+- **Currency**: `DECIMAL(10,2)` for Malaysian Ringgit (RM)
+- **Coordinates**: `DECIMAL(10,8)` for latitude, `DECIMAL(11,8)` for longitude
+
+This naming convention ensures consistency, clarity, and maintainability across the entire database schema while following Malaysian business requirements.

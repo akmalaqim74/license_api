@@ -1,0 +1,326 @@
+# Sorustation MVP1 - Requirements Analysis & Feature Comparison
+
+**Project**: Sorustation Mobile App MVP1  
+**Current Platform**: Web-based ordering (Maynuu)  
+**Target Platform**: iOS & Android Mobile App  
+**Scope**: Pickup Orders + Table Reservations (No Delivery)
+
+---
+
+## 📊 Current vs Target State Analysis
+
+### **Legend**
+- ✅ **Exists & Works Well** - Keep as is or minor improvements
+- ⚠️ **Exists but Limited** - Significant enhancement needed  
+- ❌ **Missing Completely** - New feature required
+- 🔄 **Different Approach** - Complete redesign needed
+
+---
+
+## 🔐 **Authentication & User Management**
+
+| Feature | Current Web | Mobile App Target | Status | Priority |
+|---------|-------------|-------------------|---------|----------|
+| User Registration | Basic form-based | Enhanced with phone verification | ⚠️ | High |
+| Email Login | Basic | Enhanced with validation | ⚠️ | High |
+| Guest Checkout | Basic | Enhanced guest experience | ⚠️ | High |
+| Password Reset | Basic email | SMS + Email options | ⚠️ | Medium |
+| Profile Management | Limited | Comprehensive profile system | ❌ | High |
+| Multiple Addresses | ❌ | Save multiple pickup preferences | ❌ | Low |
+
+**Key Requirements:**
+- Create comprehensive user profile management
+- Maintain guest checkout functionality
+
+---
+
+## 🍽️ **Menu & Browse Experience**
+
+
+**Key Requirements:**
+- Build comprehensive search and filter system
+- Implement favorites/wishlist functionality
+- Add real-time item availability per branch
+- Create enhanced item customization interface
+- Display detailed nutritional and allergen information
+
+---
+
+## 🛒 **Cart & Checkout System**
+
+
+
+**Key Requirements:**
+- Implement persistent cart across app sessions
+- Add real-time price calculations with tax breakdown
+- Create promo code system
+- Build quick reorder functionality
+- Add save-for-later cart items feature
+
+---
+
+
+---
+
+## 📱 **Order Management & Tracking**
+
+| Feature | Current Web | Mobile App Target | Status | Priority |
+|---------|-------------|-------------------|---------|----------|
+| Order Placement | Basic form submission | Enhanced mobile-optimized flow | ⚠️ | High |
+| Order Confirmation | Basic page | Interactive confirmation with details | ⚠️ | High |
+| Order Status Updates | WhatsApp notifications | Real-time in-app updates | 🔄 | High |
+| Order Tracking | Limited visibility | Comprehensive tracking system | 🔄 | High |
+| Order History | ❌ | Complete order history with search | ❌ | High |
+| Order Details | Basic info | Comprehensive order details | ⚠️ | High |
+| Order Modification | ❌ | Limited-time order modification | ❌ | Medium |
+| Order Cancellation | Manual process | Self-service cancellation | ❌ | Medium |
+| Reorder Functionality | ❌ | One-click reorder from history | ❌ | High |
+| Order Rating | ❌ | Order rating and review system | ❌ | Medium |
+
+**Key Requirements:**
+- Build comprehensive real-time order tracking
+- Create complete order history system
+- Implement order modification window
+- Add self-service order cancellation
+- Build rating and review system
+
+---
+
+## 🪑 **Table Reservation System**
+
+
+**Key Requirements:**
+- Build interactive table selection with visual layout
+- Implement real-time table availability system
+- Create comprehensive reservation management
+- Add QR code check-in functionality
+- Build reservation history and modification system
+
+---
+
+## 🏪 **Branch & Location Services**
+
+**Key Requirements:**
+- Implement GPS-based location services
+- Add Google Maps integration with directions
+- Build dynamic branch status system
+- Create comprehensive branch profiles
+- Add distance calculation and sorting
+
+---
+
+
+**Key Requirements:**
+- Build comprehensive push notification system
+- Implement notification preference controls
+- Add automated reservation reminder system
+- Create targeted promotional notification system
+- Enhance multi-channel communication strategy
+
+---
+
+## 👤 **User Profile & Preferences**
+
+| Feature | Current Web | Mobile App Target | Status | Priority |
+|---------|-------------|-------------------|---------|----------|
+| Personal Information | Basic form | Comprehensive profile management | ⚠️ | High |
+| Profile Picture | ❌ | Profile picture upload and management | ❌ | Low |
+| Contact Information | Basic fields | Enhanced contact management | ⚠️ | Medium |
+| Address Management | ❌ | Multiple address storage | ❌ | Low |
+| Payment Methods | ❌ | Saved payment method management | ❌ | Medium |
+| Order Preferences | ❌ | Dietary preferences and defaults | ❌ | Medium |
+| Language Settings | English only | Multi-language support | ❌ | Medium |
+| Notification Settings | ❌ | Granular notification preferences | ❌ | Medium |
+| Privacy Controls | Basic | Enhanced privacy and data controls | ❌ | Low |
+| Account Management | Limited | Complete account lifecycle | ❌ | Medium |
+
+**Key Requirements:**
+- Build comprehensive user profile system
+- Add multi-language support (English, Bahasa Malaysia)
+- Implement saved payment method management
+- Create dietary preferences system
+- Add granular privacy controls
+
+---
+
+## 📊 **Analytics & Insights**
+
+| Feature | Current Web | Mobile App Target | Status | Priority |
+|---------|-------------|-------------------|---------|----------|
+| User Behavior Tracking | Limited | Comprehensive user analytics | ❌ | Medium |
+| Order Analytics | Basic | Detailed order analytics | ❌ | Low |
+| Performance Monitoring | Limited | Real-time performance monitoring | ❌ | High |
+| Crash Reporting | Basic | Advanced crash reporting | ❌ | High |
+
+**Key Requirements:**
+- Implement comprehensive analytics tracking
+- Add advanced crash reporting and monitoring
+- Build in-app feedback collection system
+- Create business intelligence dashboard
+- Add A/B testing capabilities
+
+---
+
+## 🔧 **Technical Infrastructure**
+
+| Feature | Current Web | Mobile App Target | Status | Priority |
+|---------|-------------|-------------------|---------|----------|
+| Performance | Basic web performance | Optimized mobile performance | 🔄 | High |
+| Offline Support | ❌ | Offline menu browsing | ❌ | Medium |
+| Data Caching | Limited | Intelligent data caching | ❌ | High |
+| Security | Basic web security | Enhanced mobile security | ⚠️ | High |
+| Scalability | Maynuu platform limits | Scalable architecture | 🔄 | High |
+| API Integration | Maynuu APIs | Custom API with Maynuu bridge | 🔄 | High |
+| Error Handling | Basic | Comprehensive error handling | ❌ | High |
+| Loading States | Basic | Enhanced loading and skeleton UI | ❌ | Medium |
+| Accessibility | Limited | Full accessibility compliance | ❌ | Medium |
+
+**Key Requirements:**
+- Build scalable mobile architecture
+- Implement intelligent caching strategies
+- Add comprehensive offline support
+- Enhance security with mobile-specific features
+- Create robust error handling and recovery
+
+---
+
+## 📋 **MVP1 Feature Priority Matrix**
+
+### **Must-Have (High Priority) - Core MVP1 Features**
+
+**Authentication & User Management:**
+- Enhanced user registration
+- Email
+- Guest checkout functionality
+- Basic profile management
+
+**Menu & Browse:**
+- Real-time search and filter system
+- Favorites/wishlist functionality
+- Enhanced item customization
+- Real-time availability per branch
+
+**Cart & Checkout:**
+- Persistent cart management
+- Real-time price calculations
+- Quick reorder functionality
+- Enhanced order summary
+
+**Order Management:**
+- Real-time order tracking system
+- Complete order history
+- Enhanced order confirmation flow
+
+**Table Reservations:**
+- Interactive table selection system
+- Real-time table availability
+- Comprehensive reservation management
+- Reservation history
+
+**Branch & Location:**
+- GPS-based location services
+- Google Maps integration
+- Distance calculation and sorting
+
+**Notifications:**
+- Push notification system
+- Automated reservation reminders
+- Real-time order updates
+
+**Technical Infrastructure:**
+- Optimized mobile performance
+- Intelligent data caching
+- Comprehensive error handling
+- Enhanced mobile security
+
+### **Should-Have (Medium Priority) - Enhanced Experience**
+
+
+
+**Menu & Browse:**
+- Advanced nutritional information
+- Enhanced image galleries
+
+
+**User Profile:**
+- Multi-language support
+- Dietary preferences system
+
+**Analytics:**
+- User behavior tracking
+- In-app feedback collection
+
+### **Could-Have (Low Priority) - Future Enhancements**
+
+**User Profile:**
+- Profile picture management
+- Enhanced privacy controls
+
+**Branch Services:**
+- Comprehensive branch photos
+- Parking information
+
+**Analytics:**
+- A/B testing system
+- Business intelligence dashboard
+
+---
+
+## 🎯 **Success Criteria & Acceptance Requirements**
+
+### **Functional Requirements**
+
+**Core Functionality:**
+- ✅ Users can register and login with phone verification
+- ✅ Users can browse menu with search and filters
+- ✅ Users can add items to cart and checkout
+- ✅ Users can place pickup orders with dummy payment
+- ✅ Users can make table reservations
+- ✅ Users can track orders in real-time
+- ✅ Users can view order and reservation history
+- ✅ Users can manage their profile and preferences
+
+**Performance Requirements:**
+- App launch time < 3 seconds
+- Screen navigation < 300ms
+- Search results display < 1 second
+- Order placement success rate > 99%
+- Push notification delivery rate > 95%
+
+**Usability Requirements:**
+- App store rating > 4.5 stars
+- User task completion rate > 90%
+- Customer support ticket reduction by 30%
+- User retention rate > 70% (7-day)
+
+### **Technical Requirements**
+
+**Platform Support:**
+- iOS 14.0+ compatibility
+- Android API 21+ compatibility
+- Cross-platform feature parity
+- Offline functionality for core features
+
+**Integration Requirements:**
+- Seamless API integration with backend
+- Real-time data synchronization
+- Secure payment processing
+- Push notification reliability
+
+**Quality Requirements:**
+- Unit test coverage > 85%
+- Integration test coverage > 70%
+- E2E test coverage for all critical flows
+- Accessibility compliance (WCAG 2.1 Level AA)
+
+---
+---
+
+**Document Version:** 1.0  
+**Last Updated:** [Current Date]  
+**Next Review:** Weekly during development  
+**Approved By:** [Stakeholder signatures required]
+
+---
+
+*This requirements document serves as the definitive guide for Sorustation Mobile App MVP1 development, ensuring all stakeholders have clear understanding of current state, target state, and success criteria.*

@@ -1,55 +1,52 @@
 import { OpenAPIRegistry, OpenApiGeneratorV3 } from "@asteasolutions/zod-to-openapi";
 
 import { healthCheckRegistry } from "@/api/healthCheck/healthCheckRouter";
-// TODO: Uncomment these imports as you create the corresponding router files
-// import { userRegistry } from "@/api/user/userRouter";
-// import { authRegistry } from "@/api/auth/authRouter";
-// import { partnersRegistry } from "@/api/partners/partnerRouter";
-// import { businessRegistry } from "@/api/business/businessRouter";
-// import { productRegistry } from "@/api/products/productRouter";
-// import { companyRegistry } from "@/api/companies/companyRouter";
-// import { SubProductCategoryRegistry } from "@/api/products/Sub_Product_Category/Sub_Product_CategoryRouter"
-// import { productCategoryRegistry } from "@/api/products/Product_Category/Product_CategoryRouter";
-// import { ProductPropertiesRegistry } from "@/api/products/Product_Properties/Product_PropertiesRouter";
-// import { analyticsRegistry } from "@/api/analytic/analytic_Router";
-// import { userInteractionRegistry } from "@/api/user_interaction/User_InteractionRouter";
-// import { businessProductRegistry } from "@/api/products/Business_Product/Business_ProductRouter";
-// import { BusinessProductPropertyRegistry } from "@/api/products/Business_Product/Business_Product_Property/BusinessProductPropertyRouter";
-// import { specialRegistry } from "@/api/specialEvent/SpecialEventRouter";
-// import { analyticsAdminRegistry } from "@/api/analytic/analyticsAdmin/AnalyticsAdminRouter";
-// import { imageRegistry } from "@/api/Images/ImageRouter";
-// import { ratingRegistry } from "@/api/review/Rating/RatingRouter";
-// import { commentRegistry } from "@/api/review/Comment/CommentRouter";
+import { userRegistry } from "@/api/user/userRouter";
+import { branchRegistry } from "@/api/branch/branchRouter";
+import { menuItemRegistry } from "@/api/menuItem/menuItemRouter";
+import { orderRegistry } from "@/api/order/orderRouter";
+import { authRegistry } from "@/api/auth/authRouter";
+import { reservationRegistry } from "@/api/reservation/reservationRouter";
+import { lookupRegistry } from "@/api/lookup/lookupRouter";
+import { userAddressRegistry } from "@/api/userAddress/userAddressRouter";
+import { userFavoriteRegistry } from "@/api/userFavorite/userFavoriteRouter";
+
 export function generateOpenAPIDocument() {
   const registry = new OpenAPIRegistry(
     [
       healthCheckRegistry,
       userRegistry,
+      branchRegistry,
+      menuItemRegistry,
+      orderRegistry,
       authRegistry,
-      imageRegistry,
-      productRegistry,
-      companyRegistry,
-      businessRegistry,
-      SubProductCategoryRegistry,
-      productCategoryRegistry,
-      ProductPropertiesRegistry,
-      businessProductRegistry,
-      analyticsRegistry,
-      userInteractionRegistry,
-      BusinessProductPropertyRegistry,
-      specialRegistry,
-      analyticsAdminRegistry,
-      commentRegistry,
-      ratingRegistry
+      reservationRegistry,
+      lookupRegistry,
+      userAddressRegistry,
+      userFavoriteRegistry,
     ]
   );
 
-  // Define API key security scheme
+  // Define security schemes
   registry.registerComponent('securitySchemes', 'ApiKeyAuth', {
     type: 'apiKey',
     in: 'header',
     name: 'X-API-Key',
     description: 'API key for authentication'
+  });
+
+  registry.registerComponent('securitySchemes', 'bearerAuth', {
+    type: 'http',
+    scheme: 'bearer',
+    bearerFormat: 'JWT',
+    description: 'JWT Bearer token for authenticated users'
+  });
+
+  registry.registerComponent('securitySchemes', 'guestAuth', {
+    type: 'http',
+    scheme: 'bearer',
+    bearerFormat: 'JWT',
+    description: 'JWT Bearer token for guest users'
   });
 
   const generator = new OpenApiGeneratorV3(registry.definitions);

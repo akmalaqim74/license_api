@@ -10,30 +10,22 @@ import { env } from "@/common/utils/envConfig";
 import cookieParser from 'cookie-parser';
 import { apiKeyAuth, bearerAuth } from "./common/middleware/securityMiddleware";
 
-//private router
-// TODO: Uncomment these imports as you create the corresponding router files
-// import { partnersRouter } from "./api/partners/partnerRouter";
-// import { companyRouter } from "./api/companies/companyRouter";
-// import { productRouter } from "./api/products/productRouter";
-// import { authRouter } from "@/api/auth/authRouter";
-// import { userRouter } from "@/api/user/userRouter";
-// import { productCategoryRouter } from "./api/products/Product_Category/Product_CategoryRouter";
-// import { subProductCategoryRouter } from "./api/products/Sub_Product_Category/Sub_Product_CategoryRouter"
-// import { ProductPropertiesRouter } from "./api/products/Product_Properties/Product_PropertiesRouter";
-// import { businessProductRouter } from "./api/products/Business_Product/Business_ProductRouter";
-// import { businessRouter } from "./api/business/businessRouter"
-// import { imageRouter } from "./api/Images/ImageRouter"
-// import { specialRouter } from "./api/specialEvent/SpecialEventRouter";
-// import { analyticsAdminRouter } from "./api/analytic/analyticsAdmin/AnalyticsAdminRouter";
-// import { BusinessProductPropertyRouter } from "./api/products/Business_Product/Business_Product_Property/BusinessProductPropertyRouter";
-// import { commentRouter } from "./api/review/Comment/CommentRouter";
-// import { ratingRouter } from "./api/review/Rating/RatingRouter";
+
 
 //public router
-// import { openAPIRouter } from "@/api-docs/openAPIRouter";
+import { openAPIRouter } from "@/api-docs/openAPIRouter";
 import { healthCheckRouter } from "@/api/healthCheck/healthCheckRouter";
-// import { userInteractionRouter } from "./api/user_interaction/User_InteractionRouter";
-// import { analyticsRouter } from "./api/analytic/analytic_Router";
+
+// API routers
+import { userRouter } from "@/api/user/userRouter";
+import { branchRouter } from "@/api/branch/branchRouter";
+import { menuItemRouter } from "@/api/menuItem/menuItemRouter";
+import { orderRouter } from "@/api/order/orderRouter";
+import { authRouter } from "@/api/auth/authRouter";
+import { reservationRouter } from "@/api/reservation/reservationRouter";
+import { lookupRouter } from "@/api/lookup/lookupRouter";
+import { userAddressRouter } from "@/api/userAddress/userAddressRouter";
+import { userFavoriteRouter } from "@/api/userFavorite/userFavoriteRouter";
 
 const logger = pino({ name: "server start" });
 const app: Express = express();
@@ -56,31 +48,23 @@ app.use(requestLogger);
 // Public Routes
 app.use("/health-check", healthCheckRouter);
 
-// TODO: Uncomment these routes as you create the corresponding router files
-//lookup-router
-// app.use("/api/v1/SubProductCategory", subProductCategoryRouter);
-// app.use("/api/v1/ProductCategory", productCategoryRouter);
-// app.use("/api/v1/product-properties", ProductPropertiesRouter);
+// Authentication routes (public)
+app.use("/api/v1/auth", authRouter);
 
-// data-router
-// app.use("/api/v1/user", apiKeyAuth, userRouter);
-// app.use("/api/v1/image", apiKeyAuth, imageRouter);
-// app.use("/api/v1/auth", apiKeyAuth, authRouter);
-// app.use("/api/v1/partner", apiKeyAuth, partnersRouter);
-// app.use("/api/v1/company", apiKeyAuth, companyRouter);
-// app.use("/api/v1/product", apiKeyAuth, productRouter);
-// app.use("/api/v1/BusinessProduct", businessProductRouter);
-// app.use("/api/v1/business", businessRouter);
-// app.use("/api/v1/log", apiKeyAuth, userInteractionRouter);
-// app.use("/api/v1/analytics", analyticsRouter);
-// app.use("/api/v1/Special", apiKeyAuth, specialRouter);
-// app.use("/api/v1/business-product-property", apiKeyAuth, BusinessProductPropertyRouter);
-// app.use("/api/v1/analytics/admin", analyticsAdminRouter);
-// app.use("/api/v1/ratings", ratingRouter);
-// app.use("/api/v1/comments", commentRouter);
+// Swagger UI 
+app.use(openAPIRouter);
 
-// Swagger UI - temporarily disabled until routers are created
-// app.use(openAPIRouter);
+// Protected API Routes (with API key authentication)
+app.use("/api/v1/users", apiKeyAuth, userRouter);
+app.use("/api/v1/branches", apiKeyAuth, branchRouter);
+app.use("/api/v1/menu-items", apiKeyAuth, menuItemRouter);
+app.use("/api/v1/orders", apiKeyAuth, orderRouter);
+app.use("/api/v1/reservations", apiKeyAuth, reservationRouter);
+app.use("/api/v1/lookup", apiKeyAuth, lookupRouter);
+
+// User-specific routes (can be nested under users or separate)
+app.use("/api/v1", apiKeyAuth, userAddressRouter); // Contains /users/:userGuid/addresses
+app.use("/api/v1", apiKeyAuth, userFavoriteRouter); // Contains /users/:userGuid/favorites
 
 // Error handlers
 app.use(errorHandler());

@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dir \"C:\\Users\\SABSYSTEM\\Documents\\SAB System Development\\akmal work files\\Personal Workspace\\soru_API\\src\\api\")",
+      "Bash(for dir in auth branch healthCheck lookup menuItem order reservation user userAddress userFavorite)",
+      "Bash(do echo \"=== $dir ===\")",
+      "Bash(done)",
+      "Bash(dir \"C:\\Users\\SABSYSTEM\\Documents\\SAB System Development\\akmal work files\\Personal Workspace\\soru_API\\src\\api\\user\")",
+      "Bash(dir \"C:\\Users\\SABSYSTEM\\Documents\\SAB System Development\\akmal work files\\Personal Workspace\\soru_API\\src\\api\\branch\")",
+      "Bash(dir \"C:\\Users\\SABSYSTEM\\Documents\\SAB System Development\\akmal work files\\Personal Workspace\\soru_API\\src\\api\\menuItem\")",
+      "Bash(dir \"C:\\Users\\SABSYSTEM\\Documents\\SAB System Development\\akmal work files\\Personal Workspace\\soru_API\\src\\api\\order\")",
+      "Bash(dir \"C:\\Users\\SABSYSTEM\\Documents\\SAB System Development\\akmal work files\\Personal Workspace\\soru_API\\src\\api\\auth\")",
+      "Bash(dir \"C:\\Users\\SABSYSTEM\\Documents\\SAB System Development\\akmal work files\\Personal Workspace\\soru_API\\src\\api\\reservation\")",
+      "Bash(dir \"C:\\Users\\SABSYSTEM\\Documents\\SAB System Development\\akmal work files\\Personal Workspace\\soru_API\\src\\api\\lookup\")",
+      "Bash(dir \"C:\\Users\\SABSYSTEM\\Documents\\SAB System Development\\akmal work files\\Personal Workspace\\soru_API\\src\\api\\userAddress\")",
+      "Bash(dir \"C:\\Users\\SABSYSTEM\\Documents\\SAB System Development\\akmal work files\\Personal Workspace\\soru_API\\src\\api\\userFavorite\")"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}
