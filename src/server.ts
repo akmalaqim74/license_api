@@ -26,6 +26,10 @@ import { lookupRouter } from "@/api/lookup/lookupRouter";
 import { userAddressRouter } from "@/api/userAddress/userAddressRouter";
 import { userFavoriteRouter } from "@/api/userFavorite/userFavoriteRouter";
 import { menuBranchRouter } from "@/api/menuBranch/menuBranchRouter";
+import { orderRouter as dtOrderRouter } from "@/api/DtOrder/DtOrderRouter";
+import { paymentTransactionRouter } from "@/api/DtPaymentTransaction/DtPaymentTransactionRouter";
+import { generalLookupRouter } from "@/api/LtGeneralLookup/LtGeneralLookupRouter";
+import { generalStatusRouter } from "@/api/LtGeneralStatus/LtGeneralStatusRouter";
 
 const logger = pino({ name: "server start" });
 const app: Express = express();
@@ -67,6 +71,12 @@ app.use("/api/v1", apiKeyAuth, userFavoriteRouter);
 
 // Menu-branch relationship routes
 app.use("/api/v1/menu-branch", apiKeyAuth, menuBranchRouter);
+
+// New Entity Routes
+app.use("/api/v1/dt-orders", apiKeyAuth, dtOrderRouter);
+app.use("/api/v1/payment-transactions", apiKeyAuth, paymentTransactionRouter);
+app.use("/api/v1/general-lookups", apiKeyAuth, generalLookupRouter);
+app.use("/api/v1/general-statuses", apiKeyAuth, generalStatusRouter);
 
 // Error handlers
 app.use(errorHandler());

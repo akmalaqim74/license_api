@@ -6,6 +6,7 @@ export type DtBranchHour = {
     brho_day: string;
     brho_open_time: string;
     brho_close_time: string;
+    branch?: any;
 }
 
 export const CreateDtBranchHourSchema = z.object({
@@ -21,6 +22,7 @@ export const DtBranchHourDtoSchema = z.object({
     brho_day: z.string().min(1).max(50),
     brho_open_time: z.string(),
     brho_close_time: z.string(),
+    branch: z.any().optional(),
 }).strict();
 
 export type DtBranchHourDto = z.infer<typeof DtBranchHourDtoSchema>;

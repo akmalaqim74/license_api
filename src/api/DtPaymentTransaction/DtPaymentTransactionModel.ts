@@ -6,6 +6,7 @@ export type DtPaymentTransaction = {
     pytr_status: number;
     pytr_type: string;
     pytr_created_date: string;
+    general_status?: any;
 }
 
 export const CreateDtPaymentTransactionSchema = z.object({
@@ -20,6 +21,7 @@ export const DtPaymentTransactionDtoSchema = z.object({
     pytr_status: z.number().min(1),
     pytr_type: z.string().min(1).max(100),
     pytr_created_date: z.string(),
+    general_status: z.any().optional(),
 }).strict();
 
 export type DtPaymentTransactionDto = z.infer<typeof DtPaymentTransactionDtoSchema>;

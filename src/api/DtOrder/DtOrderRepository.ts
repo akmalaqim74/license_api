@@ -14,12 +14,40 @@ import { DtOrderDto, DtOrderDtoSchema } from "./DtOrderModel";
 export class DtOrderRepository {
     private readonly orderTableName = 'dt_order_odr';
 
+    async findAll(): Promise<DtOrderDto[]> {
+        try {
+            const { data, error } = await supabase
+                .from(this.orderTableName)
+                .select(`
+                    *,
+                    branch:dt_branch!odr_branch_id(*),
+                    general_status:lt_general_status_gsts!odr_gsts_status(*),
+                    payment_transaction:dt_payment_transaction_pytr!odr_pytr_id(*)
+                `);
+
+            if (error) {
+                logger.error(`Error getting all orders: ${error}`);
+                throw error;
+            }
+
+            return data?.map(this.transformer) || [];
+        } catch (error) {
+            logger.error(`Error getting all orders: ${error}`);
+            throw error;
+        }
+    }
+
     async findById(id: string): Promise<DtOrderDto | null> {
         try {
             const { data, error } = await supabase
                 .from(this.orderTableName)
-                .select('*')
-                .eq('id', id)
+                .select(`
+                    *,
+                    branch:dt_branch!odr_branch_id(*),
+                    general_status:lt_general_status_gsts!odr_gsts_status(*),
+                    payment_transaction:dt_payment_transaction_pytr!odr_pytr_id(*)
+                `)
+                .eq('odr_id', id)
                 .single();
 
             if (error || !data) {
@@ -32,6 +60,125 @@ export class DtOrderRepository {
             throw error;
         }
     }
+
+    async findByStatus(statusId: string): Promise<DtOrderDto[]> {
+        try {
+            const { data, error } = await supabase
+                .from(this.orderTableName)
+                .select(`
+                    *,
+                    branch:dt_branch!odr_branch_id(*),
+                    general_status:lt_general_status_gsts!odr_gsts_status(*),
+                    payment_transaction:dt_payment_transaction_pytr!odr_pytr_id(*)
+                `)
+                .eq('odr_gsts_status', statusId);
+
+            if (error) {
+                logger.error(`Error getting orders by status ${statusId}: ${error}`);
+                throw error;
+            }
+
+            return data?.map(this.transformer) || [];
+        } catch (error) {
+            logger.error(`Error getting orders by status ${statusId}: ${error}`);
+            throw error;
+        }
+    }
+
+    async findByBranchId(branchId: string): Promise<DtOrderDto[]> {
+        try {
+            const { data, error } = await supabase
+                .from(this.orderTableName)
+                .select(`
+                    *,
+                    branch:dt_branch!odr_branch_id(*),
+                    general_status:lt_general_status_gsts!odr_gsts_status(*),
+                    payment_transaction:dt_payment_transaction_pytr!odr_pytr_id(*)
+                `)
+                .eq('odr_branch_id', branchId);
+
+            if (error) {
+                logger.error(`Error getting orders by branch ID ${branchId}: ${error}`);
+                throw error;
+            }
+
+            return data?.map(this.transformer) || [];
+        } catch (error) {
+            logger.error(`Error getting orders by branch ID ${branchId}: ${error}`);
+            throw error;
+        }
+    }
+
+    async create(orderData: any): Promise<DtOrderDto | null> {
+        try {
+            const { data, error } = await supabase
+                .from(this.orderTableName)
+                .insert(orderData)
+                .select(`
+                    *,
+                    branch:dt_branch!odr_branch_id(*),
+                    general_status:lt_general_status_gsts!odr_gsts_status(*),
+                    payment_transaction:dt_payment_transaction_pytr!odr_pytr_id(*)
+                `)
+                .single();
+
+            if (error || !data) {
+                logger.error(`Error creating order: ${error}`);
+                return null;
+            }
+
+            return this.transformer(data);
+        } catch (error) {
+            logger.error(`Error creating order: ${error}`);
+            throw error;
+        }
+    }
+
+    async update(id: string, orderData: any): Promise<DtOrderDto | null> {
+        try {
+            const { data, error } = await supabase
+                .from(this.orderTableName)
+                .update(orderData)
+                .eq('odr_id', id)
+                .select(`
+                    *,
+                    branch:dt_branch!odr_branch_id(*),
+                    general_status:lt_general_status_gsts!odr_gsts_status(*),
+                    payment_transaction:dt_payment_transaction_pytr!odr_pytr_id(*)
+                `)
+                .single();
+
+            if (error || !data) {
+                logger.error(`Error updating order: ${error}`);
+                return null;
+            }
+
+            return this.transformer(data);
+        } catch (error) {
+            logger.error(`Error updating order: ${error}`);
+            throw error;
+        }
+    }
+
+    async delete(id: string): Promise<boolean> {
+        try {
+            const { error } = await supabase
+                .from(this.orderTableName)
+                .delete()
+                .eq('odr_id', id);
+
+            if (error) {
+                logger.error(`Error deleting order: ${error}`);
+                return false;
+            }
+
+            return true;
+        } catch (error) {
+            logger.error(`Error deleting order: ${error}`);
+            throw error;
+        }
+    }
+
     private transformer(data: any): DtOrderDto {
         return {
             odr_id: data.odr_id,
@@ -47,6 +194,9 @@ export class DtOrderRepository {
             odr_remark: data.odr_remark,
             odr_gsts_status: data.odr_gsts_status,
             odr_pytr_id: data.odr_pytr_id,
+            branch: data.branch,
+            general_status: data.general_status,
+            payment_transaction: data.payment_transaction,
         };
     }
 }

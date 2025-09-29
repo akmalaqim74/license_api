@@ -14,12 +14,40 @@ import { DtBranchMenuDto, DtBranchMenuDtoSchema } from "./DtBranchMenuModel";
 export class DtBranchMenuRepository {
     private readonly branchMenuTableName = 'dt_branch_menu_brme';
 
+    async findAll(): Promise<DtBranchMenuDto[]> {
+        try {
+            const { data, error } = await supabase
+                .from(this.branchMenuTableName)
+                .select(`
+                    *,
+                    menu:dt_menu!brme_menu_id(*),
+                    branch:dt_branch!brme_branch_id(*),
+                    status:lt_general_status_gsts!brme_status(*)
+                `);
+
+            if (error) {
+                logger.error(`Error getting all branch menus: ${error}`);
+                throw error;
+            }
+
+            return data?.map(this.transformer) || [];
+        } catch (error) {
+            logger.error(`Error getting all branch menus: ${error}`);
+            throw error;
+        }
+    }
+
     async findById(id: string): Promise<DtBranchMenuDto | null> {
         try {
             const { data, error } = await supabase
                 .from(this.branchMenuTableName)
-                .select('*')
-                .eq('id', id)
+                .select(`
+                    *,
+                    menu:dt_menu!brme_menu_id(*),
+                    branch:dt_branch!brme_branch_id(*),
+                    status:lt_general_status_gsts!brme_status(*)
+                `)
+                .eq('brme_id', id)
                 .single();
 
             if (error || !data) {
@@ -32,6 +60,125 @@ export class DtBranchMenuRepository {
             throw error;
         }
     }
+
+    async findByStatus(status: number): Promise<DtBranchMenuDto[]> {
+        try {
+            const { data, error } = await supabase
+                .from(this.branchMenuTableName)
+                .select(`
+                    *,
+                    menu:dt_menu!brme_menu_id(*),
+                    branch:dt_branch!brme_branch_id(*),
+                    status:lt_general_status_gsts!brme_status(*)
+                `)
+                .eq('brme_status', status);
+
+            if (error) {
+                logger.error(`Error getting branch menus by status ${status}: ${error}`);
+                throw error;
+            }
+
+            return data?.map(this.transformer) || [];
+        } catch (error) {
+            logger.error(`Error getting branch menus by status ${status}: ${error}`);
+            throw error;
+        }
+    }
+
+    async findByBranchId(branchId: string): Promise<DtBranchMenuDto[]> {
+        try {
+            const { data, error } = await supabase
+                .from(this.branchMenuTableName)
+                .select(`
+                    *,
+                    menu:dt_menu!brme_menu_id(*),
+                    branch:dt_branch!brme_branch_id(*),
+                    status:lt_general_status_gsts!brme_status(*)
+                `)
+                .eq('brme_branch_id', branchId);
+
+            if (error) {
+                logger.error(`Error getting branch menus by branch ID ${branchId}: ${error}`);
+                throw error;
+            }
+
+            return data?.map(this.transformer) || [];
+        } catch (error) {
+            logger.error(`Error getting branch menus by branch ID ${branchId}: ${error}`);
+            throw error;
+        }
+    }
+
+    async create(branchMenuData: any): Promise<DtBranchMenuDto | null> {
+        try {
+            const { data, error } = await supabase
+                .from(this.branchMenuTableName)
+                .insert(branchMenuData)
+                .select(`
+                    *,
+                    menu:dt_menu!brme_menu_id(*),
+                    branch:dt_branch!brme_branch_id(*),
+                    status:lt_general_status_gsts!brme_status(*)
+                `)
+                .single();
+
+            if (error || !data) {
+                logger.error(`Error creating branch menu: ${error}`);
+                return null;
+            }
+
+            return this.transformer(data);
+        } catch (error) {
+            logger.error(`Error creating branch menu: ${error}`);
+            throw error;
+        }
+    }
+
+    async update(id: string, branchMenuData: any): Promise<DtBranchMenuDto | null> {
+        try {
+            const { data, error } = await supabase
+                .from(this.branchMenuTableName)
+                .update(branchMenuData)
+                .eq('brme_id', id)
+                .select(`
+                    *,
+                    menu:dt_menu!brme_menu_id(*),
+                    branch:dt_branch!brme_branch_id(*),
+                    status:lt_general_status_gsts!brme_status(*)
+                `)
+                .single();
+
+            if (error || !data) {
+                logger.error(`Error updating branch menu: ${error}`);
+                return null;
+            }
+
+            return this.transformer(data);
+        } catch (error) {
+            logger.error(`Error updating branch menu: ${error}`);
+            throw error;
+        }
+    }
+
+    async delete(id: string): Promise<boolean> {
+        try {
+            const { error } = await supabase
+                .from(this.branchMenuTableName)
+                .delete()
+                .eq('brme_id', id);
+
+            if (error) {
+                logger.error(`Error deleting branch menu: ${error}`);
+                return false;
+            }
+
+            return true;
+        } catch (error) {
+            logger.error(`Error deleting branch menu: ${error}`);
+            throw error;
+        }
+    }
+
     private transformer(data: any): DtBranchMenuDto {
         return {
             brme_id: data.brme_id,
@@ -41,6 +188,9 @@ export class DtBranchMenuRepository {
             brme_description: data.brme_description,
             brme_remark: data.brme_remark,
             brme_price: data.brme_price,
+            menu: data.menu,
+            branch: data.branch,
+            status: data.status,
         };
     }
 }

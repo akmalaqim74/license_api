@@ -8,6 +8,8 @@ export type DtMenu = {
     menu_img_id: number;
     menu_description?: string;
     menu_ctgry_id: number;
+    general_lookup?: any;
+    category?: any;
 }
 
 export const CreateDtMenuSchema = z.object({
@@ -27,6 +29,8 @@ export const DtMenuDtoSchema = z.object({
     menu_img_id: z.number().min(1),
     menu_description: z.string().optional(),
     menu_ctgry_id: z.number().min(1),
+    general_lookup: z.any().optional(),
+    category: z.any().optional(),
 }).strict();
 
 export type DtMenuDto = z.infer<typeof DtMenuDtoSchema>;

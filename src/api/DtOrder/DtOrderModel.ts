@@ -14,6 +14,9 @@ export type DtOrder = {
     odr_remark?: string;
     odr_gsts_status: number;
     odr_pytr_id: number;
+    branch?: any;
+    general_status?: any;
+    payment_transaction?: any;
 }
 
 export const CreateDtOrderSchema = z.object({
@@ -44,6 +47,9 @@ export const DtOrderDtoSchema = z.object({
     odr_remark: z.string().optional(),
     odr_gsts_status: z.number().min(1),
     odr_pytr_id: z.number().min(1),
+    branch: z.any().optional(),
+    general_status: z.any().optional(),
+    payment_transaction: z.any().optional(),
 }).strict();
 
 export type DtOrderDto = z.infer<typeof DtOrderDtoSchema>;

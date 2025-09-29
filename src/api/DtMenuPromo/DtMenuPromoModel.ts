@@ -8,6 +8,8 @@ export type DtMenuPromo = {
     mepr_start_date: string;
     mepr_end_date: string;
     mepr_percentage: number;
+    branch_menu?: any;
+    general_status?: any;
 }
 
 export const CreateDtMenuPromoSchema = z.object({
@@ -27,6 +29,8 @@ export const DtMenuPromoDtoSchema = z.object({
     mepr_start_date: z.string(),
     mepr_end_date: z.string(),
     mepr_percentage: z.number().min(0).max(100),
+    branch_menu: z.any().optional(),
+    general_status: z.any().optional(),
 }).strict();
 
 export type DtMenuPromoDto = z.infer<typeof DtMenuPromoDtoSchema>;

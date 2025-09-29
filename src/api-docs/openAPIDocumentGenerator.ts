@@ -9,19 +9,30 @@ import { reservationRegistry } from "@/api/reservation/reservationRouter";
 import { lookupRegistry } from "@/api/lookup/lookupRouter";
 import { userAddressRegistry } from "@/api/userAddress/userAddressRouter";
 import { userFavoriteRegistry } from "@/api/userFavorite/userFavoriteRouter";
+import { orderRegistry as dtOrderRegistry } from "@/api/DtOrder/DtOrderRouter";
+import { paymentTransactionRegistry } from "@/api/DtPaymentTransaction/DtPaymentTransactionRouter";
+import { generalLookupRegistry } from "@/api/LtGeneralLookup/LtGeneralLookupRouter";
+import { generalStatusRegistry } from "@/api/LtGeneralStatus/LtGeneralStatusRouter";
+import { menuRegistry } from "@/api/DtMenu/DtMenuRouter";
+import { branchMenuRegistry } from "@/api/DtBranchMenu/DtBranchMenuRouter";
 
 export function generateOpenAPIDocument() {
   const registry = new OpenAPIRegistry(
     [
       healthCheckRegistry,
       userRegistry,
-      menuItemRegistry,
+      menuRegistry,
       orderRegistry,
       authRegistry,
       reservationRegistry,
       lookupRegistry,
       userAddressRegistry,
       userFavoriteRegistry,
+      dtOrderRegistry,
+      branchMenuRegistry,
+      paymentTransactionRegistry,
+      generalLookupRegistry,
+      generalStatusRegistry,
     ]
   );
 
