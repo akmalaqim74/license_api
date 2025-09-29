@@ -2,7 +2,6 @@ import { OpenAPIRegistry, OpenApiGeneratorV3 } from "@asteasolutions/zod-to-open
 
 import { healthCheckRegistry } from "@/api/healthCheck/healthCheckRouter";
 import { userRegistry } from "@/api/user/userRouter";
-import { branchRegistry } from "@/api/branch/branchRouter";
 import { menuItemRegistry } from "@/api/menuItem/menuItemRouter";
 import { orderRegistry } from "@/api/order/orderRouter";
 import { authRegistry } from "@/api/auth/authRouter";
@@ -16,7 +15,6 @@ export function generateOpenAPIDocument() {
     [
       healthCheckRegistry,
       userRegistry,
-      branchRegistry,
       menuItemRegistry,
       orderRegistry,
       authRegistry,

@@ -10,7 +10,6 @@ export class SecurityService {
     static validateApiKey(req: Request, res: Response, next: NextFunction) {
         try {
             const apiKey = req.header("X-API-KEY");
-            console.log("Header: ", apiKey + "\nenv: ", env.API_KEY);
 
             if (!apiKey || !this.API_KEYS.has(apiKey)) {
                 throw ServiceResponse.failure("Unauthorized", null, StatusCodes.UNAUTHORIZED);

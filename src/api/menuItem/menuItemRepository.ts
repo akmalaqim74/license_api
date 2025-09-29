@@ -89,39 +89,56 @@ export class MenuItemRepository {
         offset?: number;
     }): Promise<MenuItem[]> {
         try {
-            let query = supabase
+            // First get branch menu items
+            let branchQuery = supabase
                 .from(this.branchMenuItemTableName)
-                .select(`
-                    *,
-                    dt_menu_item!inner(
-                        *,
-                        lt_menu_category!inner(id, name, slug)
-                    )
-                `)
+                .select('*')
                 .eq('branch_guid', branchGuid)
-                .eq('is_deleted', false)
-                .eq('dt_menu_item.is_deleted', false);
+                .eq('is_deleted', false);
 
-            // Apply filters
             if (criteria?.availableOnly) {
-                query = query.eq('is_available', true);
-                query = query.eq('dt_menu_item.is_available', true);
+                branchQuery = branchQuery.eq('is_available', true);
+            }
+
+            const { data: branchMenuItems, error: branchError } = await branchQuery;
+
+            if (branchError) {
+                throw branchError;
+            }
+
+            if (!branchMenuItems || branchMenuItems.length === 0) {
+                return [];
+            }
+
+            // Get menu item GUIDs
+            const menuItemGuids = branchMenuItems.map(bmi => bmi.menu_item_guid);
+
+            // Now get the actual menu items with filters
+            let menuQuery = supabase
+                .from(this.tableName)
+                .select('*')
+                .in('guid', menuItemGuids)
+                .eq('is_deleted', false);
+
+            // Apply filters to menu items
+            if (criteria?.availableOnly) {
+                menuQuery = menuQuery.eq('is_available', true);
             }
 
             if (criteria?.categoryId) {
-                query = query.eq('dt_menu_item.menu_category_id', criteria.categoryId);
+                menuQuery = menuQuery.eq('menu_category_id', criteria.categoryId);
             }
 
             if (criteria?.isPopular) {
-                query = query.eq('dt_menu_item.is_popular', criteria.isPopular);
+                menuQuery = menuQuery.eq('is_popular', criteria.isPopular);
             }
 
             if (criteria?.isNew) {
-                query = query.eq('dt_menu_item.is_new', criteria.isNew);
+                menuQuery = menuQuery.eq('is_new', criteria.isNew);
             }
 
             if (criteria?.spiceLevel !== undefined) {
-                query = query.eq('dt_menu_item.spice_level', criteria.spiceLevel);
+                menuQuery = menuQuery.eq('spice_level', criteria.spiceLevel);
             }
 
             // Handle sorting
@@ -129,33 +146,69 @@ export class MenuItemRepository {
             const sortOrder = criteria?.sortOrder === 'desc';
             
             if (sortBy === 'name') {
-                query = query.order('dt_menu_item.name', { ascending: !sortOrder });
+                menuQuery = menuQuery.order('name', { ascending: !sortOrder });
             } else if (sortBy === 'price') {
-                query = query.order('dt_menu_item.price', { ascending: !sortOrder });
+                menuQuery = menuQuery.order('price', { ascending: !sortOrder });
             } else {
-                query = query.order('dt_menu_item.sort_order', { ascending: !sortOrder });
+                menuQuery = menuQuery.order('sort_order', { ascending: !sortOrder });
             }
 
-            if (criteria?.limit) {
-                query = query.limit(criteria.limit);
+            const { data: menuItems, error: menuError } = await menuQuery;
+
+            if (menuError) {
+                throw menuError;
             }
 
-            if (criteria?.offset) {
-                query = query.range(criteria.offset, criteria.offset + (criteria.limit || 50) - 1);
+            if (!menuItems || menuItems.length === 0) {
+                return [];
             }
 
-            const { data, error } = await query;
+            // Get categories for the menu items
+            const categoryIds = [...new Set(menuItems.map(mi => mi.menu_category_id).filter(Boolean))];
+            let categories = [];
 
-            if (error) {
-                throw error;
+            if (categoryIds.length > 0) {
+                const { data: categoryData, error: categoryError } = await supabase
+                    .from('lt_menu_category')
+                    .select('*')
+                    .in('id', categoryIds);
+
+                if (categoryError) {
+                    throw categoryError;
+                }
+                categories = categoryData || [];
             }
 
-            let menuItems = data?.map(item => this.mapBranchMenuItemToMenuItem(item)) || [];
+            // Map menu items with branch data and categories
+            let mappedItems = menuItems.map(menuItem => {
+                const branchItem = branchMenuItems.find(bmi => bmi.menu_item_guid === menuItem.guid);
+                const category = categories.find(cat => cat.id === menuItem.menu_category_id);
+                
+                // Create combined data structure similar to the old JOIN result
+                const combinedData = {
+                    ...branchItem,
+                    dt_menu_item: {
+                        ...menuItem,
+                        lt_menu_category: category
+                    }
+                };
+
+                return this.mapBranchMenuItemToMenuItem(combinedData);
+            });
+
+            // Apply pagination if specified
+            if (criteria?.offset || criteria?.limit) {
+                const offset = criteria?.offset || 0;
+                const limit = criteria?.limit || 50;
+                mappedItems = mappedItems.slice(offset, offset + limit);
+            }
+
+            let menuItemsResult = mappedItems;
 
             // Apply additional filters that need to be done in code
             if (criteria?.search) {
                 const searchTerm = criteria.search.toLowerCase();
-                menuItems = menuItems.filter(item =>
+                menuItemsResult = menuItemsResult.filter(item =>
                     item.name.toLowerCase().includes(searchTerm) ||
                     item.description?.toLowerCase().includes(searchTerm) ||
                     item.ingredients.some(ing => ing.toLowerCase().includes(searchTerm))
@@ -163,20 +216,20 @@ export class MenuItemRepository {
             }
 
             if (criteria?.dietaryTags && criteria.dietaryTags.length > 0) {
-                menuItems = menuItems.filter(item =>
+                menuItemsResult = menuItemsResult.filter(item =>
                     criteria.dietaryTags!.some(tag => item.dietaryTags.includes(tag))
                 );
             }
 
             if (criteria?.minPrice !== undefined) {
-                menuItems = menuItems.filter(item => item.price >= criteria.minPrice!);
+                menuItemsResult = menuItemsResult.filter(item => item.price >= criteria.minPrice!);
             }
 
             if (criteria?.maxPrice !== undefined) {
-                menuItems = menuItems.filter(item => item.price <= criteria.maxPrice!);
+                menuItemsResult = menuItemsResult.filter(item => item.price <= criteria.maxPrice!);
             }
 
-            return menuItems;
+            return menuItemsResult;
         } catch (error) {
             logger.error(`Error finding menu items for branch ${branchGuid}:`, error);
             throw error;

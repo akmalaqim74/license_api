@@ -18,7 +18,6 @@ import { healthCheckRouter } from "@/api/healthCheck/healthCheckRouter";
 
 // API routers
 import { userRouter } from "@/api/user/userRouter";
-import { branchRouter } from "@/api/branch/branchRouter";
 import { menuItemRouter } from "@/api/menuItem/menuItemRouter";
 import { orderRouter } from "@/api/order/orderRouter";
 import { authRouter } from "@/api/auth/authRouter";
@@ -26,6 +25,7 @@ import { reservationRouter } from "@/api/reservation/reservationRouter";
 import { lookupRouter } from "@/api/lookup/lookupRouter";
 import { userAddressRouter } from "@/api/userAddress/userAddressRouter";
 import { userFavoriteRouter } from "@/api/userFavorite/userFavoriteRouter";
+import { menuBranchRouter } from "@/api/menuBranch/menuBranchRouter";
 
 const logger = pino({ name: "server start" });
 const app: Express = express();
@@ -52,19 +52,21 @@ app.use("/health-check", healthCheckRouter);
 app.use("/api/v1/auth", authRouter);
 
 // Swagger UI 
-app.use(openAPIRouter);
+app.use("/docs", openAPIRouter);
 
-// Protected API Routes (with API key authentication)
+// Protected API Routes 
 app.use("/api/v1/users", apiKeyAuth, userRouter);
-app.use("/api/v1/branches", apiKeyAuth, branchRouter);
 app.use("/api/v1/menu-items", apiKeyAuth, menuItemRouter);
 app.use("/api/v1/orders", apiKeyAuth, orderRouter);
 app.use("/api/v1/reservations", apiKeyAuth, reservationRouter);
 app.use("/api/v1/lookup", apiKeyAuth, lookupRouter);
 
 // User-specific routes (can be nested under users or separate)
-app.use("/api/v1", apiKeyAuth, userAddressRouter); // Contains /users/:userGuid/addresses
-app.use("/api/v1", apiKeyAuth, userFavoriteRouter); // Contains /users/:userGuid/favorites
+app.use("/api/v1", apiKeyAuth, userAddressRouter);
+app.use("/api/v1", apiKeyAuth, userFavoriteRouter);
+
+// Menu-branch relationship routes
+app.use("/api/v1/menu-branch", apiKeyAuth, menuBranchRouter);
 
 // Error handlers
 app.use(errorHandler());
