@@ -20,9 +20,9 @@ export class DtBranchMenuRepository {
                 .from(this.branchMenuTableName)
                 .select(`
                     *,
-                    menu:dt_menu!brme_menu_id(*),
-                    branch:dt_branch!brme_branch_id(*),
-                    status:lt_general_status_gsts!brme_status(*)
+                    menu:dt_menu!brme_menu_id(menu_id, menu_name, menu_description, menu_type, menu_img_id, menu_gnlk_id, menu_ctgry_id),
+                    branch:dt_branch!brme_branch_id(branch_id, branch_name, branch_code, branch_address1, branch_address2, branch_postcode),
+                    status:lt_general_status_gsts!brme_status(gsts_id, gsts_code, gsts_description_en, gsts_description_my, gsts_created_date)
                 `);
 
             if (error) {
@@ -30,7 +30,7 @@ export class DtBranchMenuRepository {
                 throw error;
             }
 
-            return data?.map(this.transformer) || [];
+            return (data || []).map(this.transformer);
         } catch (error) {
             logger.error(`Error getting all branch menus: ${error}`);
             throw error;
@@ -43,9 +43,9 @@ export class DtBranchMenuRepository {
                 .from(this.branchMenuTableName)
                 .select(`
                     *,
-                    menu:dt_menu!brme_menu_id(*),
-                    branch:dt_branch!brme_branch_id(*),
-                    status:lt_general_status_gsts!brme_status(*)
+                    menu:dt_menu!brme_menu_id(menu_id, menu_name, menu_description, menu_type, menu_img_id, menu_gnlk_id, menu_ctgry_id),
+                    branch:dt_branch!brme_branch_id(branch_id, branch_name, branch_code, branch_address1, branch_address2, branch_postcode),
+                    status:lt_general_status_gsts!brme_status(gsts_id, gsts_code, gsts_description_en, gsts_description_my, gsts_created_date)
                 `)
                 .eq('brme_id', id)
                 .single();
@@ -67,9 +67,9 @@ export class DtBranchMenuRepository {
                 .from(this.branchMenuTableName)
                 .select(`
                     *,
-                    menu:dt_menu!brme_menu_id(*),
-                    branch:dt_branch!brme_branch_id(*),
-                    status:lt_general_status_gsts!brme_status(*)
+                    menu:dt_menu!brme_menu_id(menu_id, menu_name, menu_description, menu_type, menu_img_id, menu_gnlk_id, menu_ctgry_id),
+                    branch:dt_branch!brme_branch_id(branch_id, branch_name, branch_code, branch_address1, branch_address2, branch_postcode),
+                    status:lt_general_status_gsts!brme_status(gsts_id, gsts_code, gsts_description_en, gsts_description_my, gsts_created_date)
                 `)
                 .eq('brme_status', status);
 
@@ -78,7 +78,7 @@ export class DtBranchMenuRepository {
                 throw error;
             }
 
-            return data?.map(this.transformer) || [];
+            return (data || []).map(this.transformer);
         } catch (error) {
             logger.error(`Error getting branch menus by status ${status}: ${error}`);
             throw error;
@@ -91,9 +91,9 @@ export class DtBranchMenuRepository {
                 .from(this.branchMenuTableName)
                 .select(`
                     *,
-                    menu:dt_menu!brme_menu_id(*),
-                    branch:dt_branch!brme_branch_id(*),
-                    status:lt_general_status_gsts!brme_status(*)
+                    menu:dt_menu!brme_menu_id(menu_id, menu_name, menu_description, menu_type, menu_img_id, menu_gnlk_id, menu_ctgry_id),
+                    branch:dt_branch!brme_branch_id(branch_id, branch_name, branch_code, branch_address1, branch_address2, branch_postcode),
+                    status:lt_general_status_gsts!brme_status(gsts_id, gsts_code, gsts_description_en, gsts_description_my, gsts_created_date)
                 `)
                 .eq('brme_branch_id', branchId);
 
@@ -102,7 +102,7 @@ export class DtBranchMenuRepository {
                 throw error;
             }
 
-            return data?.map(this.transformer) || [];
+            return (data || []).map(this.transformer);
         } catch (error) {
             logger.error(`Error getting branch menus by branch ID ${branchId}: ${error}`);
             throw error;
@@ -116,9 +116,9 @@ export class DtBranchMenuRepository {
                 .insert(branchMenuData)
                 .select(`
                     *,
-                    menu:dt_menu!brme_menu_id(*),
-                    branch:dt_branch!brme_branch_id(*),
-                    status:lt_general_status_gsts!brme_status(*)
+                    menu:dt_menu!brme_menu_id(menu_id, menu_name, menu_description, menu_type, menu_img_id, menu_gnlk_id, menu_ctgry_id),
+                    branch:dt_branch!brme_branch_id(branch_id, branch_name, branch_code, branch_address1, branch_address2, branch_postcode),
+                    status:lt_general_status_gsts!brme_status(gsts_id, gsts_code, gsts_description_en, gsts_description_my, gsts_created_date)
                 `)
                 .single();
 
@@ -142,9 +142,9 @@ export class DtBranchMenuRepository {
                 .eq('brme_id', id)
                 .select(`
                     *,
-                    menu:dt_menu!brme_menu_id(*),
-                    branch:dt_branch!brme_branch_id(*),
-                    status:lt_general_status_gsts!brme_status(*)
+                    menu:dt_menu!brme_menu_id(menu_id, menu_name, menu_description, menu_type, menu_img_id, menu_gnlk_id, menu_ctgry_id),
+                    branch:dt_branch!brme_branch_id(branch_id, branch_name, branch_code, branch_address1, branch_address2, branch_postcode),
+                    status:lt_general_status_gsts!brme_status(gsts_id, gsts_code, gsts_description_en, gsts_description_my, gsts_created_date)
                 `)
                 .single();
 

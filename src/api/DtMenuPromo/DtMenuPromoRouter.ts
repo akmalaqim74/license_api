@@ -14,14 +14,14 @@ menuPromoRegistry.register("DtMenuPromo", DtMenuPromoDtoSchema);
 
 menuPromoRegistry.registerPath({
     method: "get",
-    path: "/menuPromo",
+    path: "/api/v1/menu-promos",
     tags: ["MenuPromo"],
     responses: createApiResponse(z.array(DtMenuPromoDtoSchema), "Success"),
 });
 
 menuPromoRegistry.registerPath({
     method: "get",
-    path: "/menuPromo/{id}",
+    path: "/api/v1/menu-promos/{id}",
     tags: ["MenuPromo"],
     request: {
         params: z.object({
@@ -33,7 +33,7 @@ menuPromoRegistry.registerPath({
 
 menuPromoRegistry.registerPath({
     method: "get",
-    path: "/menuPromo/status/{status}",
+    path: "/api/v1/menu-promos/status/{status}",
     tags: ["MenuPromo"],
     request: {
         params: z.object({
@@ -45,7 +45,7 @@ menuPromoRegistry.registerPath({
 
 menuPromoRegistry.registerPath({
     method: "get",
-    path: "/menuPromo/branchMenu/{branchMenuId}",
+    path: "/api/v1/menu-promos/branchMenu/{branchMenuId}",
     tags: ["MenuPromo"],
     request: {
         params: z.object({
@@ -57,7 +57,7 @@ menuPromoRegistry.registerPath({
 
 menuPromoRegistry.registerPath({
     method: "post",
-    path: "/menuPromo",
+    path: "/api/v1/menu-promos",
     tags: ["MenuPromo"],
     request: {
         body: {
@@ -73,7 +73,7 @@ menuPromoRegistry.registerPath({
 
 menuPromoRegistry.registerPath({
     method: "put",
-    path: "/menuPromo/{id}",
+    path: "/api/v1/menu-promos/{id}",
     tags: ["MenuPromo"],
     request: {
         params: z.object({
@@ -92,7 +92,7 @@ menuPromoRegistry.registerPath({
 
 menuPromoRegistry.registerPath({
     method: "delete",
-    path: "/menuPromo/{id}",
+    path: "/api/v1/menu-promos/{id}",
     tags: ["MenuPromo"],
     request: {
         params: z.object({

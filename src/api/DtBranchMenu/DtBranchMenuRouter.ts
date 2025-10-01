@@ -14,14 +14,14 @@ branchMenuRegistry.register("DtBranchMenu", DtBranchMenuDtoSchema);
 
 branchMenuRegistry.registerPath({
     method: "get",
-    path: "/branchMenu",
+    path: "/api/v1/branch-menus",
     tags: ["BranchMenu"],
     responses: createApiResponse(z.array(DtBranchMenuDtoSchema), "Success"),
 });
 
 branchMenuRegistry.registerPath({
     method: "get",
-    path: "/branchMenu/{id}",
+    path: "/api/v1/branch-menus/{id}",
     tags: ["BranchMenu"],
     request: {
         params: z.object({
@@ -33,7 +33,7 @@ branchMenuRegistry.registerPath({
 
 branchMenuRegistry.registerPath({
     method: "get",
-    path: "/branchMenu/status/{status}",
+    path: "/api/v1/branch-menus/status/{status}",
     tags: ["BranchMenu"],
     request: {
         params: z.object({
@@ -45,7 +45,7 @@ branchMenuRegistry.registerPath({
 
 branchMenuRegistry.registerPath({
     method: "get",
-    path: "/branchMenu/branch/{branchId}",
+    path: "/api/v1/branch-menus/branch/{branchId}",
     tags: ["BranchMenu"],
     request: {
         params: z.object({
@@ -57,7 +57,7 @@ branchMenuRegistry.registerPath({
 
 branchMenuRegistry.registerPath({
     method: "post",
-    path: "/branchMenu",
+    path: "/api/v1/branch-menus",
     tags: ["BranchMenu"],
     request: {
         body: {
@@ -73,7 +73,7 @@ branchMenuRegistry.registerPath({
 
 branchMenuRegistry.registerPath({
     method: "put",
-    path: "/branchMenu/{id}",
+    path: "/api/v1/branch-menus/{id}",
     tags: ["BranchMenu"],
     request: {
         params: z.object({
@@ -92,7 +92,7 @@ branchMenuRegistry.registerPath({
 
 branchMenuRegistry.registerPath({
     method: "delete",
-    path: "/branchMenu/{id}",
+    path: "/api/v1/branch-menus/{id}",
     tags: ["BranchMenu"],
     request: {
         params: z.object({

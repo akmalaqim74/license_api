@@ -29,7 +29,7 @@ export class DtMenuRepository {
                 throw error;
             }
 
-            return data?.map(this.transformer) || [];
+            return (data || []).map(this.transformer);
         } catch (error) {
             logger.error(`Error getting all menus: ${error}`);
             throw error;
@@ -75,7 +75,7 @@ export class DtMenuRepository {
                 throw error;
             }
 
-            return data?.map(this.transformer) || [];
+            return (data || []).map(this.transformer);
         } catch (error) {
             logger.error(`Error getting menus by category ID ${categoryId}: ${error}`);
             throw error;

@@ -14,14 +14,14 @@ generalLookupRegistry.register("LtGeneralLookup", LtGeneralLookupDtoSchema);
 
 generalLookupRegistry.registerPath({
     method: "get",
-    path: "/generalLookup",
+    path: "/api/v1/general-lookups",
     tags: ["GeneralLookup"],
     responses: createApiResponse(z.array(LtGeneralLookupDtoSchema), "Success"),
 });
 
 generalLookupRegistry.registerPath({
     method: "get",
-    path: "/generalLookup/{id}",
+    path: "/api/v1/general-lookups/{id}",
     tags: ["GeneralLookup"],
     request: {
         params: z.object({
@@ -33,7 +33,7 @@ generalLookupRegistry.registerPath({
 
 generalLookupRegistry.registerPath({
     method: "get",
-    path: "/generalLookup/category/{category}",
+    path: "/api/v1/general-lookups/category/{category}",
     tags: ["GeneralLookup"],
     request: {
         params: z.object({
@@ -45,7 +45,7 @@ generalLookupRegistry.registerPath({
 
 generalLookupRegistry.registerPath({
     method: "post",
-    path: "/generalLookup",
+    path: "/api/v1/general-lookups",
     tags: ["GeneralLookup"],
     request: {
         body: {
@@ -61,7 +61,7 @@ generalLookupRegistry.registerPath({
 
 generalLookupRegistry.registerPath({
     method: "put",
-    path: "/generalLookup/{id}",
+    path: "/api/v1/general-lookups/{id}",
     tags: ["GeneralLookup"],
     request: {
         params: z.object({
@@ -80,7 +80,7 @@ generalLookupRegistry.registerPath({
 
 generalLookupRegistry.registerPath({
     method: "delete",
-    path: "/generalLookup/{id}",
+    path: "/api/v1/general-lookups/{id}",
     tags: ["GeneralLookup"],
     request: {
         params: z.object({

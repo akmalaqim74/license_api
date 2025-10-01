@@ -28,7 +28,7 @@ export class DtPaymentTransactionRepository {
                 throw error;
             }
 
-            return data?.map(this.transformer) || [];
+            return (data || []).map(this.transformer);
         } catch (error) {
             logger.error(`Error getting all payment transactions: ${error}`);
             throw error;
@@ -72,7 +72,7 @@ export class DtPaymentTransactionRepository {
                 throw error;
             }
 
-            return data?.map(this.transformer) || [];
+            return (data || []).map(this.transformer);
         } catch (error) {
             logger.error(`Error getting payment transactions by status ${statusId}: ${error}`);
             throw error;

@@ -14,14 +14,14 @@ branchHourRegistry.register("DtBranchHour", DtBranchHourDtoSchema);
 
 branchHourRegistry.registerPath({
     method: "get",
-    path: "/branchHour",
+    path: "/api/v1/branch-hours",
     tags: ["BranchHour"],
     responses: createApiResponse(z.array(DtBranchHourDtoSchema), "Success"),
 });
 
 branchHourRegistry.registerPath({
     method: "get",
-    path: "/branchHour/{id}",
+    path: "/api/v1/branch-hours/{id}",
     tags: ["BranchHour"],
     request: {
         params: z.object({
@@ -33,7 +33,7 @@ branchHourRegistry.registerPath({
 
 branchHourRegistry.registerPath({
     method: "get",
-    path: "/branchHour/branch/{branchId}",
+    path: "/api/v1/branch-hours/branch/{branchId}",
     tags: ["BranchHour"],
     request: {
         params: z.object({
@@ -45,7 +45,7 @@ branchHourRegistry.registerPath({
 
 branchHourRegistry.registerPath({
     method: "post",
-    path: "/branchHour",
+    path: "/api/v1/branch-hours",
     tags: ["BranchHour"],
     request: {
         body: {
@@ -61,7 +61,7 @@ branchHourRegistry.registerPath({
 
 branchHourRegistry.registerPath({
     method: "put",
-    path: "/branchHour/{id}",
+    path: "/api/v1/branch-hours/{id}",
     tags: ["BranchHour"],
     request: {
         params: z.object({
@@ -80,7 +80,7 @@ branchHourRegistry.registerPath({
 
 branchHourRegistry.registerPath({
     method: "delete",
-    path: "/branchHour/{id}",
+    path: "/api/v1/branch-hours/{id}",
     tags: ["BranchHour"],
     request: {
         params: z.object({

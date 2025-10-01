@@ -14,14 +14,14 @@ menuRegistry.register("DtMenu", DtMenuDtoSchema);
 
 menuRegistry.registerPath({
     method: "get",
-    path: "/menu",
+    path: "/api/v1/menus",
     tags: ["Menu"],
     responses: createApiResponse(z.array(DtMenuDtoSchema), "Success"),
 });
 
 menuRegistry.registerPath({
     method: "get",
-    path: "/menu/{id}",
+    path: "/api/v1/menus/{id}",
     tags: ["Menu"],
     request: {
         params: z.object({
@@ -33,7 +33,7 @@ menuRegistry.registerPath({
 
 menuRegistry.registerPath({
     method: "get",
-    path: "/menu/category/{categoryId}",
+    path: "/api/v1/menus/category/{categoryId}",
     tags: ["Menu"],
     request: {
         params: z.object({
@@ -45,7 +45,7 @@ menuRegistry.registerPath({
 
 menuRegistry.registerPath({
     method: "post",
-    path: "/menu",
+    path: "/api/v1/menus",
     tags: ["Menu"],
     request: {
         body: {
@@ -61,7 +61,7 @@ menuRegistry.registerPath({
 
 menuRegistry.registerPath({
     method: "put",
-    path: "/menu/{id}",
+    path: "/api/v1/menus/{id}",
     tags: ["Menu"],
     request: {
         params: z.object({
@@ -80,7 +80,7 @@ menuRegistry.registerPath({
 
 menuRegistry.registerPath({
     method: "delete",
-    path: "/menu/{id}",
+    path: "/api/v1/menus/{id}",
     tags: ["Menu"],
     request: {
         params: z.object({

@@ -16,7 +16,7 @@ import { apiKeyAuth, bearerAuth } from "./common/middleware/securityMiddleware";
 import { openAPIRouter } from "@/api-docs/openAPIRouter";
 import { healthCheckRouter } from "@/api/healthCheck/healthCheckRouter";
 
-// API routers
+// Original API routers
 import { userRouter } from "@/api/user/userRouter";
 import { menuItemRouter } from "@/api/menuItem/menuItemRouter";
 import { orderRouter } from "@/api/order/orderRouter";
@@ -26,8 +26,15 @@ import { lookupRouter } from "@/api/lookup/lookupRouter";
 import { userAddressRouter } from "@/api/userAddress/userAddressRouter";
 import { userFavoriteRouter } from "@/api/userFavorite/userFavoriteRouter";
 import { menuBranchRouter } from "@/api/menuBranch/menuBranchRouter";
+
+// New Data Table routers
+import { branchHourRouter } from "@/api/DtBranchHour/DtBranchHourRouter";
+import { branchMenuRouter } from "@/api/DtBranchMenu/DtBranchMenuRouter";
+import { menuRouter } from "@/api/DtMenu/DtMenuRouter";
+import { menuPromoRouter } from "@/api/DtMenuPromo/DtMenuPromoRouter";
 import { orderRouter as dtOrderRouter } from "@/api/DtOrder/DtOrderRouter";
 import { paymentTransactionRouter } from "@/api/DtPaymentTransaction/DtPaymentTransactionRouter";
+import { categoryRouter } from "@/api/LtCategory/LtCategoryRouter";
 import { generalLookupRouter } from "@/api/LtGeneralLookup/LtGeneralLookupRouter";
 import { generalStatusRouter } from "@/api/LtGeneralStatus/LtGeneralStatusRouter";
 
@@ -58,7 +65,7 @@ app.use("/api/v1/auth", authRouter);
 // Swagger UI 
 app.use("/docs", openAPIRouter);
 
-// Protected API Routes 
+// Protected API Routes - Original APIs
 app.use("/api/v1/users", apiKeyAuth, userRouter);
 app.use("/api/v1/menu-items", apiKeyAuth, menuItemRouter);
 app.use("/api/v1/orders", apiKeyAuth, orderRouter);
@@ -72,9 +79,14 @@ app.use("/api/v1", apiKeyAuth, userFavoriteRouter);
 // Menu-branch relationship routes
 app.use("/api/v1/menu-branch", apiKeyAuth, menuBranchRouter);
 
-// New Entity Routes
+// New Data Table Entity Routes
+app.use("/api/v1/branch-hours", apiKeyAuth, branchHourRouter);
+app.use("/api/v1/branch-menus", apiKeyAuth, branchMenuRouter);
+app.use("/api/v1/menus", apiKeyAuth, menuRouter);
+app.use("/api/v1/menu-promos", apiKeyAuth, menuPromoRouter);
 app.use("/api/v1/dt-orders", apiKeyAuth, dtOrderRouter);
 app.use("/api/v1/payment-transactions", apiKeyAuth, paymentTransactionRouter);
+app.use("/api/v1/categories", apiKeyAuth, categoryRouter);
 app.use("/api/v1/general-lookups", apiKeyAuth, generalLookupRouter);
 app.use("/api/v1/general-statuses", apiKeyAuth, generalStatusRouter);
 

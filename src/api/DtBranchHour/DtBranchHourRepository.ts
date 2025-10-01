@@ -28,7 +28,7 @@ export class DtBranchHourRepository {
                 throw error;
             }
 
-            return data?.map(this.transformer) || [];
+            return (data || []).map(this.transformer);
         } catch (error) {
             logger.error(`Error getting all branch hours: ${error}`);
             throw error;
@@ -72,7 +72,7 @@ export class DtBranchHourRepository {
                 throw error;
             }
 
-            return data?.map(this.transformer) || [];
+            return (data || []).map(this.transformer);
         } catch (error) {
             logger.error(`Error getting branch hours by branch ID ${branchId}: ${error}`);
             throw error;

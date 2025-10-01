@@ -14,14 +14,14 @@ generalStatusRegistry.register("LtGeneralStatus", LtGeneralStatusDtoSchema);
 
 generalStatusRegistry.registerPath({
     method: "get",
-    path: "/generalStatus",
+    path: "/api/v1/general-statuses",
     tags: ["GeneralStatus"],
     responses: createApiResponse(z.array(LtGeneralStatusDtoSchema), "Success"),
 });
 
 generalStatusRegistry.registerPath({
     method: "get",
-    path: "/generalStatus/{id}",
+    path: "/api/v1/general-statuses/{id}",
     tags: ["GeneralStatus"],
     request: {
         params: z.object({
@@ -33,7 +33,7 @@ generalStatusRegistry.registerPath({
 
 generalStatusRegistry.registerPath({
     method: "post",
-    path: "/generalStatus",
+    path: "/api/v1/general-statuses",
     tags: ["GeneralStatus"],
     request: {
         body: {
@@ -49,7 +49,7 @@ generalStatusRegistry.registerPath({
 
 generalStatusRegistry.registerPath({
     method: "put",
-    path: "/generalStatus/{id}",
+    path: "/api/v1/general-statuses/{id}",
     tags: ["GeneralStatus"],
     request: {
         params: z.object({
@@ -68,7 +68,7 @@ generalStatusRegistry.registerPath({
 
 generalStatusRegistry.registerPath({
     method: "delete",
-    path: "/generalStatus/{id}",
+    path: "/api/v1/general-statuses/{id}",
     tags: ["GeneralStatus"],
     request: {
         params: z.object({

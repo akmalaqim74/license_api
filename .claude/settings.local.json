@@ -14,7 +14,8 @@
       "Bash(dir \"C:\\Users\\SABSYSTEM\\Documents\\SAB System Development\\akmal work files\\Personal Workspace\\soru_API\\src\\api\\lookup\")",
       "Bash(dir \"C:\\Users\\SABSYSTEM\\Documents\\SAB System Development\\akmal work files\\Personal Workspace\\soru_API\\src\\api\\userAddress\")",
       "Bash(dir \"C:\\Users\\SABSYSTEM\\Documents\\SAB System Development\\akmal work files\\Personal Workspace\\soru_API\\src\\api\\userFavorite\")",
-      "Bash(mkdir:*)"
+      "Bash(mkdir:*)",
+      "Bash(dir \"C:\\Users\\SABSYSTEM\\Documents\\SAB System Development\\akmal work files\\Personal Workspace\\soru_API\\src\\api\\DtBranch\")"
     ],
     "deny": [],
     "ask": []

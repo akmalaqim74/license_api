@@ -14,14 +14,14 @@ orderRegistry.register("DtOrder", DtOrderDtoSchema);
 
 orderRegistry.registerPath({
     method: "get",
-    path: "/order",
+    path: "/api/v1/dt-orders",
     tags: ["Order"],
     responses: createApiResponse(z.array(DtOrderDtoSchema), "Success"),
 });
 
 orderRegistry.registerPath({
     method: "get",
-    path: "/order/{id}",
+    path: "/api/v1/dt-orders/{id}",
     tags: ["Order"],
     request: {
         params: z.object({
@@ -33,7 +33,7 @@ orderRegistry.registerPath({
 
 orderRegistry.registerPath({
     method: "get",
-    path: "/order/status/{statusId}",
+    path: "/api/v1/dt-orders/status/{statusId}",
     tags: ["Order"],
     request: {
         params: z.object({
@@ -45,7 +45,7 @@ orderRegistry.registerPath({
 
 orderRegistry.registerPath({
     method: "get",
-    path: "/order/branch/{branchId}",
+    path: "/api/v1/dt-orders/branch/{branchId}",
     tags: ["Order"],
     request: {
         params: z.object({
@@ -57,7 +57,7 @@ orderRegistry.registerPath({
 
 orderRegistry.registerPath({
     method: "post",
-    path: "/order",
+    path: "/api/v1/dt-orders",
     tags: ["Order"],
     request: {
         body: {
@@ -73,7 +73,7 @@ orderRegistry.registerPath({
 
 orderRegistry.registerPath({
     method: "put",
-    path: "/order/{id}",
+    path: "/api/v1/dt-orders/{id}",
     tags: ["Order"],
     request: {
         params: z.object({
@@ -92,7 +92,7 @@ orderRegistry.registerPath({
 
 orderRegistry.registerPath({
     method: "delete",
-    path: "/order/{id}",
+    path: "/api/v1/dt-orders/{id}",
     tags: ["Order"],
     request: {
         params: z.object({

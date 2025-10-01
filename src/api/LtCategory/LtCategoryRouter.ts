@@ -14,14 +14,14 @@ categoryRegistry.register("LtCategory", LtCategoryDtoSchema);
 
 categoryRegistry.registerPath({
     method: "get",
-    path: "/category",
+    path: "/api/v1/categories",
     tags: ["Category"],
     responses: createApiResponse(z.array(LtCategoryDtoSchema), "Success"),
 });
 
 categoryRegistry.registerPath({
     method: "get",
-    path: "/category/{id}",
+    path: "/api/v1/categories/{id}",
     tags: ["Category"],
     request: {
         params: z.object({
@@ -33,7 +33,7 @@ categoryRegistry.registerPath({
 
 categoryRegistry.registerPath({
     method: "post",
-    path: "/category",
+    path: "/api/v1/categories",
     tags: ["Category"],
     request: {
         body: {
@@ -49,7 +49,7 @@ categoryRegistry.registerPath({
 
 categoryRegistry.registerPath({
     method: "put",
-    path: "/category/{id}",
+    path: "/api/v1/categories/{id}",
     tags: ["Category"],
     request: {
         params: z.object({
@@ -68,7 +68,7 @@ categoryRegistry.registerPath({
 
 categoryRegistry.registerPath({
     method: "delete",
-    path: "/category/{id}",
+    path: "/api/v1/categories/{id}",
     tags: ["Category"],
     request: {
         params: z.object({

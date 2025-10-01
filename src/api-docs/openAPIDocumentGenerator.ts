@@ -2,35 +2,38 @@ import { OpenAPIRegistry, OpenApiGeneratorV3 } from "@asteasolutions/zod-to-open
 
 import { healthCheckRegistry } from "@/api/healthCheck/healthCheckRouter";
 import { userRegistry } from "@/api/user/userRouter";
-import { menuItemRegistry } from "@/api/menuItem/menuItemRouter";
-import { orderRegistry } from "@/api/order/orderRouter";
 import { authRegistry } from "@/api/auth/authRouter";
-import { reservationRegistry } from "@/api/reservation/reservationRouter";
-import { lookupRegistry } from "@/api/lookup/lookupRouter";
 import { userAddressRegistry } from "@/api/userAddress/userAddressRouter";
 import { userFavoriteRegistry } from "@/api/userFavorite/userFavoriteRouter";
+
+// New Data Table Registries
+import { branchHourRegistry } from "@/api/DtBranchHour/DtBranchHourRouter";
+import { branchMenuRegistry } from "@/api/DtBranchMenu/DtBranchMenuRouter";
+import { menuRegistry } from "@/api/DtMenu/DtMenuRouter";
+import { menuPromoRegistry } from "@/api/DtMenuPromo/DtMenuPromoRouter";
 import { orderRegistry as dtOrderRegistry } from "@/api/DtOrder/DtOrderRouter";
 import { paymentTransactionRegistry } from "@/api/DtPaymentTransaction/DtPaymentTransactionRouter";
+import { categoryRegistry } from "@/api/LtCategory/LtCategoryRouter";
 import { generalLookupRegistry } from "@/api/LtGeneralLookup/LtGeneralLookupRouter";
 import { generalStatusRegistry } from "@/api/LtGeneralStatus/LtGeneralStatusRouter";
-import { menuRegistry } from "@/api/DtMenu/DtMenuRouter";
-import { branchMenuRegistry } from "@/api/DtBranchMenu/DtBranchMenuRouter";
 
 export function generateOpenAPIDocument() {
   const registry = new OpenAPIRegistry(
     [
+      // Original API registries
       healthCheckRegistry,
       userRegistry,
-      menuRegistry,
-      orderRegistry,
       authRegistry,
-      reservationRegistry,
-      lookupRegistry,
       userAddressRegistry,
       userFavoriteRegistry,
-      dtOrderRegistry,
+      // New Data Table registries
+      branchHourRegistry,
       branchMenuRegistry,
+      menuRegistry,
+      menuPromoRegistry,
+      dtOrderRegistry,
       paymentTransactionRegistry,
+      categoryRegistry,
       generalLookupRegistry,
       generalStatusRegistry,
     ]

@@ -15,11 +15,29 @@ class DtBranchController {
         return handleServiceResponse(serviceResponse, res);
     }
 
-    // public static findAll: RequestHandler = async (req: Request, res: Response) => {
-    //     const serviceResponse = await Branch_Service.findAll();
-    //     return handleServiceResponse(serviceResponse, res);
-    // }
+    public findAll: RequestHandler = async (req: Request, res: Response) => {
+        const page = parseInt(req.query.page as string) || 1;
+        const limit = parseInt(req.query.limit as string) || 10;
+        const serviceResponse = await Branch_Service.findAll(page, limit);
+        return handleServiceResponse(serviceResponse, res);
+    }
 
+    public create: RequestHandler = async (req: Request, res: Response) => {
+        const serviceResponse = await Branch_Service.create(req.body);
+        return handleServiceResponse(serviceResponse, res);
+    }
+
+    public update: RequestHandler = async (req: Request, res: Response) => {
+        const { id } = req.params;
+        const serviceResponse = await Branch_Service.update(id, req.body);
+        return handleServiceResponse(serviceResponse, res);
+    }
+
+    public delete: RequestHandler = async (req: Request, res: Response) => {
+        const { id } = req.params;
+        const serviceResponse = await Branch_Service.delete(id);
+        return handleServiceResponse(serviceResponse, res);
+    }
 }
 
 export const Branch_Controller = new DtBranchController();

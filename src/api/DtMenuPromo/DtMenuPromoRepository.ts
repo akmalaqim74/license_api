@@ -29,7 +29,7 @@ export class DtMenuPromoRepository {
                 throw error;
             }
 
-            return data?.map(this.transformer) || [];
+            return (data || []).map(this.transformer);
         } catch (error) {
             logger.error(`Error getting all menu promos: ${error}`);
             throw error;
@@ -75,7 +75,7 @@ export class DtMenuPromoRepository {
                 throw error;
             }
 
-            return data?.map(this.transformer) || [];
+            return (data || []).map(this.transformer);
         } catch (error) {
             logger.error(`Error getting menu promos by status ${status}: ${error}`);
             throw error;
@@ -98,7 +98,7 @@ export class DtMenuPromoRepository {
                 throw error;
             }
 
-            return data?.map(this.transformer) || [];
+            return (data || []).map(this.transformer);
         } catch (error) {
             logger.error(`Error getting menu promos by branch menu ID ${branchMenuId}: ${error}`);
             throw error;

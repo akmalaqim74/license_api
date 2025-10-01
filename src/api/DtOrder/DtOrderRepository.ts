@@ -30,7 +30,7 @@ export class DtOrderRepository {
                 throw error;
             }
 
-            return data?.map(this.transformer) || [];
+            return (data || []).map(this.transformer);
         } catch (error) {
             logger.error(`Error getting all orders: ${error}`);
             throw error;
@@ -78,7 +78,7 @@ export class DtOrderRepository {
                 throw error;
             }
 
-            return data?.map(this.transformer) || [];
+            return (data || []).map(this.transformer);
         } catch (error) {
             logger.error(`Error getting orders by status ${statusId}: ${error}`);
             throw error;
@@ -102,7 +102,7 @@ export class DtOrderRepository {
                 throw error;
             }
 
-            return data?.map(this.transformer) || [];
+            return (data || []).map(this.transformer);
         } catch (error) {
             logger.error(`Error getting orders by branch ID ${branchId}: ${error}`);
             throw error;

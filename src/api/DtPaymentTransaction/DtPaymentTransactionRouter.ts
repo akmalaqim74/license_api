@@ -14,14 +14,14 @@ paymentTransactionRegistry.register("DtPaymentTransaction", DtPaymentTransaction
 
 paymentTransactionRegistry.registerPath({
     method: "get",
-    path: "/paymentTransaction",
+    path: "/api/v1/payment-transactions",
     tags: ["PaymentTransaction"],
     responses: createApiResponse(z.array(DtPaymentTransactionDtoSchema), "Success"),
 });
 
 paymentTransactionRegistry.registerPath({
     method: "get",
-    path: "/paymentTransaction/{id}",
+    path: "/api/v1/payment-transactions/{id}",
     tags: ["PaymentTransaction"],
     request: {
         params: z.object({
@@ -33,7 +33,7 @@ paymentTransactionRegistry.registerPath({
 
 paymentTransactionRegistry.registerPath({
     method: "get",
-    path: "/paymentTransaction/status/{statusId}",
+    path: "/api/v1/payment-transactions/status/{statusId}",
     tags: ["PaymentTransaction"],
     request: {
         params: z.object({
@@ -45,7 +45,7 @@ paymentTransactionRegistry.registerPath({
 
 paymentTransactionRegistry.registerPath({
     method: "post",
-    path: "/paymentTransaction",
+    path: "/api/v1/payment-transactions",
     tags: ["PaymentTransaction"],
     request: {
         body: {
@@ -61,7 +61,7 @@ paymentTransactionRegistry.registerPath({
 
 paymentTransactionRegistry.registerPath({
     method: "put",
-    path: "/paymentTransaction/{id}",
+    path: "/api/v1/payment-transactions/{id}",
     tags: ["PaymentTransaction"],
     request: {
         params: z.object({
@@ -80,7 +80,7 @@ paymentTransactionRegistry.registerPath({
 
 paymentTransactionRegistry.registerPath({
     method: "delete",
-    path: "/paymentTransaction/{id}",
+    path: "/api/v1/payment-transactions/{id}",
     tags: ["PaymentTransaction"],
     request: {
         params: z.object({
