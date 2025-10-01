@@ -16,6 +16,7 @@ import { paymentTransactionRegistry } from "@/api/DtPaymentTransaction/DtPayment
 import { categoryRegistry } from "@/api/LtCategory/LtCategoryRouter";
 import { generalLookupRegistry } from "@/api/LtGeneralLookup/LtGeneralLookupRouter";
 import { generalStatusRegistry } from "@/api/LtGeneralStatus/LtGeneralStatusRouter";
+import { DtBranchRegistry } from "@/api/DtBranch/DtBranchRouter";
 
 export function generateOpenAPIDocument() {
   const registry = new OpenAPIRegistry(
@@ -29,6 +30,7 @@ export function generateOpenAPIDocument() {
       // New Data Table registries
       branchHourRegistry,
       branchMenuRegistry,
+      DtBranchRegistry,
       menuRegistry,
       menuPromoRegistry,
       dtOrderRegistry,

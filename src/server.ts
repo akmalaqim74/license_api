@@ -28,6 +28,7 @@ import { userFavoriteRouter } from "@/api/userFavorite/userFavoriteRouter";
 import { menuBranchRouter } from "@/api/menuBranch/menuBranchRouter";
 
 // New Data Table routers
+import { DtBranchRouter } from "@/api/DtBranch/DtBranchRouter";
 import { branchHourRouter } from "@/api/DtBranchHour/DtBranchHourRouter";
 import { branchMenuRouter } from "@/api/DtBranchMenu/DtBranchMenuRouter";
 import { menuRouter } from "@/api/DtMenu/DtMenuRouter";
@@ -80,6 +81,7 @@ app.use("/api/v1", apiKeyAuth, userFavoriteRouter);
 app.use("/api/v1/menu-branch", apiKeyAuth, menuBranchRouter);
 
 // New Data Table Entity Routes
+app.use("/api/v1/dt-branch", apiKeyAuth, DtBranchRouter);
 app.use("/api/v1/branch-hours", apiKeyAuth, branchHourRouter);
 app.use("/api/v1/branch-menus", apiKeyAuth, branchMenuRouter);
 app.use("/api/v1/menus", apiKeyAuth, menuRouter);
