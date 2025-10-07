@@ -1,10 +1,10 @@
-import { OpenAPIRegistry, OpenApiGeneratorV3 } from "@asteasolutions/zod-to-openapi";
+import { OpenAPIRegistry, OpenApiGeneratorV3, extendZodWithOpenApi } from "@asteasolutions/zod-to-openapi";
+import { z } from "zod";
+
+// Initialize OpenAPI extensions for Zod
+extendZodWithOpenApi(z);
 
 import { healthCheckRegistry } from "@/api/healthCheck/healthCheckRouter";
-import { userRegistry } from "@/api/user/userRouter";
-import { authRegistry } from "@/api/auth/authRouter";
-import { userAddressRegistry } from "@/api/userAddress/userAddressRouter";
-import { userFavoriteRegistry } from "@/api/userFavorite/userFavoriteRouter";
 
 // New Data Table Registries
 import { branchHourRegistry } from "@/api/DtBranchHour/DtBranchHourRouter";
@@ -23,10 +23,6 @@ export function generateOpenAPIDocument() {
     [
       // Original API registries
       healthCheckRegistry,
-      userRegistry,
-      authRegistry,
-      userAddressRegistry,
-      userFavoriteRegistry,
       // New Data Table registries
       branchHourRegistry,
       branchMenuRegistry,
