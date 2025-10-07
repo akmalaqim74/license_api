@@ -27,6 +27,12 @@ class DtOrderController {
         return handleServiceResponse(serviceResponse, res);
     };
 
+    public findByUserGuid = async (req: Request, res: Response) => {
+        const userGuid = req.params.userGuid as string;
+        const serviceResponse = await Order_Service.findByUserGuid(userGuid);
+        return handleServiceResponse(serviceResponse, res);
+    };
+
     public create = async (req: Request, res: Response) => {
         const orderData = req.body;
         const serviceResponse = await Order_Service.create(orderData);

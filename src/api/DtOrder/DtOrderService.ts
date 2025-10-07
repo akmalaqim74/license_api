@@ -2,9 +2,11 @@ import { ServiceResponse } from "@/common/models/serviceResponse";
 import { StatusCodes } from "http-status-codes";
 import { DtOrderDto } from "./DtOrderModel";
 import { Order_Repository } from "./DtOrderRepository";
+import { BranchMenu_Repository } from "@/api/DtBranchMenu/DtBranchMenuRepository";
 
 // ==================== UTILITY IMPORTS ====================
 import { StringsObj } from "@/common/utils/StringsObj";
+import { DateUtils } from "@/common/utils/dateUtils";
 
 class DtOrderService {
     async findAll(): Promise<ServiceResponse<DtOrderDto[]>> {
@@ -82,9 +84,88 @@ class DtOrderService {
         }
     }
 
+    async findByUserGuid(userGuid: string): Promise<ServiceResponse<DtOrderDto[]>> {
+        try {
+            const orders = await Order_Repository.findByUserGuid(userGuid);
+            return ServiceResponse.success(
+                "Orders found for user",
+                orders,
+                StatusCodes.OK
+            );
+        } catch (error) {
+            return ServiceResponse.failure(
+                "Error finding orders for user",
+                [],
+                StatusCodes.INTERNAL_SERVER_ERROR
+            );
+        }
+    }
+
     async create(orderData: any): Promise<ServiceResponse<DtOrderDto | null>> {
         try {
-            const order = await Order_Repository.create(orderData);
+            const { items, ...orderFields } = orderData;
+
+            // Validate items exist
+            if (!items || items.length === 0) {
+                return ServiceResponse.failure(
+                    "Order must contain at least one item",
+                    null,
+                    StatusCodes.BAD_REQUEST
+                );
+            }
+
+            // Fetch prices and calculate totals
+            let totalAmount = 0;
+            const enrichedItems = [];
+
+            for (const item of items) {
+                // Fetch menu item price from branch menu
+                const branchMenu = await BranchMenu_Repository.findById(item.orim_brme_id.toString());
+
+                if (!branchMenu) {
+                    return ServiceResponse.failure(
+                        `Menu item with ID ${item.orim_brme_id} not found`,
+                        null,
+                        StatusCodes.BAD_REQUEST
+                    );
+                }
+
+                const unitPrice = branchMenu.brme_price;
+                const itemTotal = unitPrice * item.orim_quantity;
+                totalAmount += itemTotal;
+
+                enrichedItems.push({
+                    orim_brme_id: item.orim_brme_id,
+                    orim_quantity: item.orim_quantity,
+                    orim_unit_price: unitPrice,
+                    orim_total_price: itemTotal,
+                    orim_customization: item.orim_customization,
+                    orim_special_instruction: item.orim_special_instruction,
+                });
+            }
+
+            // Calculate tax (assuming 6% - you can make this configurable)
+            const TAX_RATE = 0.06;
+            const taxAmount = totalAmount * TAX_RATE;
+
+            // Calculate discount (set to 0 for now, can add promo code logic later)
+            const discountAmount = 0;
+
+            // Calculate final amount
+            const finalAmount = totalAmount + taxAmount - discountAmount;
+
+            // Prepare order data with calculated values
+            const completeOrderData = {
+                ...orderFields,
+                odr_created_date: DateUtils.getMalaysianTime(),
+                odr_total_amount: totalAmount,
+                odr_tax: taxAmount,
+                odr_discount_amount: discountAmount,
+                odr_final_amount: finalAmount,
+                items: enrichedItems,
+            };
+
+            const order = await Order_Repository.create(completeOrderData);
             if (!order) {
                 return ServiceResponse.failure(
                     "Failed to create order",

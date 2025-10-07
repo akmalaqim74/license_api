@@ -11,6 +11,11 @@ export class DateUtils {
         return date.toISOString();
     }
 
+    // Get current Malaysian time (UTC+8)
+    static getMalaysianTime(): string {
+        return new Date(Date.now() + (8 * 60 * 60 * 1000)).toISOString();
+    }
+
     static convertSupabaseTimestamps(data: any): any {
         const convertedData = { ...data };
 

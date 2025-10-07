@@ -56,6 +56,18 @@ orderRegistry.registerPath({
 });
 
 orderRegistry.registerPath({
+    method: "get",
+    path: "/api/v1/dt-orders/user/{userGuid}",
+    tags: ["Order"],
+    request: {
+        params: z.object({
+            userGuid: z.string(),
+        }),
+    },
+    responses: createApiResponse(z.array(DtOrderDtoSchema), "Success"),
+});
+
+orderRegistry.registerPath({
     method: "post",
     path: "/api/v1/dt-orders",
     tags: ["Order"],
@@ -103,9 +115,10 @@ orderRegistry.registerPath({
 });
 
 orderRouter.get("/", orderController.findAll);
-orderRouter.get("/:id", orderController.findById);
 orderRouter.get("/status/:statusId", orderController.findByStatus);
 orderRouter.get("/branch/:branchId", orderController.findByBranchId);
+orderRouter.get("/user/:userGuid", orderController.findByUserGuid);
+orderRouter.get("/:id", orderController.findById);
 orderRouter.post("/", validateRequest(CreateDtOrderSchema), orderController.create);
 orderRouter.put("/:id", validateRequest(CreateDtOrderSchema), orderController.update);
 orderRouter.delete("/:id", orderController.delete);

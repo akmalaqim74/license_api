@@ -92,7 +92,7 @@ app.use("/api/v1/categories", apiKeyAuth, categoryRouter);
 app.use("/api/v1/general-lookups", apiKeyAuth, generalLookupRouter);
 app.use("/api/v1/general-statuses", apiKeyAuth, generalStatusRouter);
 
-// Error handlers
+// Error handl
 app.use(errorHandler());
 
 export { app, logger };
