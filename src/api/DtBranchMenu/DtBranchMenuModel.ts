@@ -1,5 +1,18 @@
 import { z } from "zod";
 
+// Import the MenuPromo type for the promotion field
+export type DtMenuPromoDto = {
+    mepr_id: number;
+    brme_id: number;
+    mepr_status: number;
+    mepr_description?: string;
+    mepr_start_date: string;
+    mepr_end_date: string;
+    mepr_percentage: number;
+    branch_menu?: any;
+    general_status?: any;
+}
+
 export type DtBranchMenu = {
     brme_id: number;
     brme_menu_id: number;
@@ -11,6 +24,9 @@ export type DtBranchMenu = {
     menu?: any;
     branch?: any;
     status?: any;
+    // New optional fields for promotion
+    isPromotion?: 0 | 1;
+    promotion?: DtMenuPromoDto | null;
 }
 
 export const CreateDtBranchMenuSchema = z.object({
@@ -33,6 +49,9 @@ export const DtBranchMenuDtoSchema = z.object({
     menu: z.any().optional(),
     branch: z.any().optional(),
     status: z.any().optional(),
+    // New optional promo fields
+    isPromotion: z.union([z.literal(0), z.literal(1)]).optional(),
+    promotion: z.any().nullable().optional(),
 }).strict();
 
 export type DtBranchMenuDto = z.infer<typeof DtBranchMenuDtoSchema>;

@@ -4,6 +4,7 @@ export type DtOrder = {
     odr_id: number;
     odr_user_guid: string;
     odr_type: string;
+    odr_order_number: string;
     odr_created_date: string;
     odr_total_amount: number;
     odr_tax: number;
@@ -34,12 +35,13 @@ export const CreateDtOrderSchema = z.object({
     odr_gsts_status: z.number().min(1),
     odr_pytr_id: z.number().min(0).optional(),
     odr_mepr_id: z.number().min(1).optional(),
-    items: z.array(CreateDtOrderItemSchema).min(1),
+    items: z.array(CreateDtOrderItemSchema).min(1)
 });
 
 export const DtOrderDtoSchema = z.object({
     odr_id: z.number().min(1),
     odr_user_guid: z.string().uuid(),
+    odr_order_number: z.string().min(1).max(50),
     odr_type: z.number().min(1),
     odr_created_date: z.string(),
     odr_total_amount: z.number().min(0),

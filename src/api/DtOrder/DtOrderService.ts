@@ -114,12 +114,13 @@ class DtOrderService {
                 );
             }
 
-            // Fetch prices and calculate totals
+            // Fetch prices, apply promos, and calculate totals
             let totalAmount = 0;
+            let totalDiscountAmount = 0;
             const enrichedItems = [];
 
             for (const item of items) {
-                // Fetch menu item price from branch menu
+                // Fetch menu item with promo data
                 const branchMenu = await BranchMenu_Repository.findById(item.orim_brme_id.toString());
 
                 if (!branchMenu) {
@@ -131,28 +132,42 @@ class DtOrderService {
                 }
 
                 const unitPrice = branchMenu.brme_price;
-                const itemTotal = unitPrice * item.orim_quantity;
+                let itemDiscount = 0;
+
+                // Check if menu has active promotion
+                if (branchMenu.isPromotion === 1 && branchMenu.promotion) {
+                    const promoPercentage = branchMenu.promotion.mepr_percentage;
+                    // Calculate discount per item, then multiply by quantity
+                    itemDiscount = (unitPrice * promoPercentage / 100) * item.orim_quantity;
+                }
+
+                // Calculate item total (after discount)
+                const itemSubtotal = unitPrice * item.orim_quantity;
+                const itemTotal = itemSubtotal - itemDiscount;
+
                 totalAmount += itemTotal;
+                totalDiscountAmount += itemDiscount;
 
                 enrichedItems.push({
                     orim_brme_id: item.orim_brme_id,
                     orim_quantity: item.orim_quantity,
                     orim_unit_price: unitPrice,
+                    orim_discount: itemDiscount,
                     orim_total_price: itemTotal,
                     orim_customization: item.orim_customization,
                     orim_special_instruction: item.orim_special_instruction,
                 });
             }
 
-            // Calculate tax (assuming 6% - you can make this configurable)
+            // Calculate tax (6% - you can make this configurable)
             const TAX_RATE = 0.06;
             const taxAmount = totalAmount * TAX_RATE;
 
-            // Calculate discount (set to 0 for now, can add promo code logic later)
-            const discountAmount = 0;
+            // Total discount from promotions
+            const discountAmount = totalDiscountAmount;
 
             // Calculate final amount
-            const finalAmount = totalAmount + taxAmount - discountAmount;
+            const finalAmount = totalAmount + taxAmount;
 
             // Prepare order data with calculated values
             const completeOrderData = {

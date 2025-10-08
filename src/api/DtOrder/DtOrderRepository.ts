@@ -10,6 +10,7 @@ import { StringsObj } from "@/common/utils/StringsObj";
 // ================== SERVICE CLASS ==================
 import { CacheService, CacheOptions } from "@/common/services/cacheService";
 import { DtOrderDto, DtOrderDtoSchema } from "./DtOrderModel";
+import { RunningNumber_Repository } from "@/api/DtRunningNoRuno/DtRunningNumberRepository";
 
 export class DtOrderRepository {
     private readonly orderTableName = 'dt_order_odr';
@@ -146,10 +147,22 @@ export class DtOrderRepository {
         try {
             const { items, ...orderFields } = orderData;
 
-            // Insert order header
+            // Generate order number from running number table
+            const orderNumber = await RunningNumber_Repository.getNextRunningNumber({
+                entityType: 'ORDER',
+                branchId: orderFields.odr_branch_id
+            });
+            if (!orderNumber) {
+                logger.error('Failed to generate order number');
+                return null;
+            }
+            // Insert order header with generated order number
             const { data: orderInserted, error: orderError } = await supabase
                 .from(this.orderTableName)
-                .insert(orderFields)
+                .insert({
+                    ...orderFields,
+                    odr_order_number: orderNumber
+                })
                 .select('odr_id')
                 .single();
 
@@ -167,6 +180,7 @@ export class DtOrderRepository {
                     orim_brme_id: item.orim_brme_id,
                     orim_quantity: item.orim_quantity,
                     orim_unit_price: item.orim_unit_price,
+                    orim_discount: item.orim_discount || 0,
                     orim_total_price: item.orim_total_price,
                     orim_customization: item.orim_customization,
                     orim_special_instruction: item.orim_special_instruction,
@@ -263,6 +277,7 @@ export class DtOrderRepository {
     private transformer(data: any): DtOrderDto {
         return {
             odr_id: data.odr_id,
+            odr_order_number: data.odr_order_number,
             odr_user_guid: data.odr_user_guid,
             odr_type: data.odr_type,
             odr_created_date: data.odr_created_date,
