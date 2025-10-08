@@ -20,7 +20,7 @@ export class DtBranchMenuRepository {
                 .from(this.branchMenuTableName)
                 .select(`
                     *,
-                    menu:dt_menu!brme_menu_id(menu_id, menu_name, menu_description, menu_type, menu_img_id, menu_gnlk_id, menu_ctgry_id),
+                    menu:dt_menu!brme_menu_id(menu_id, menu_name, menu_description, menu_type, menu_img_url, menu_gnlk_id, menu_ctgry_id),
                     branch:dt_branch!brme_branch_id(branch_id, branch_name, branch_code, branch_address1, branch_address2, branch_postcode),
                     status:lt_general_status_gsts!brme_status(gsts_id, gsts_code, gsts_description_en, gsts_description_my, gsts_created_date)
                 `);
@@ -43,7 +43,7 @@ export class DtBranchMenuRepository {
                 .from(this.branchMenuTableName)
                 .select(`
                     *,
-                    menu:dt_menu!brme_menu_id(menu_id, menu_name, menu_description, menu_type, menu_img_id, menu_gnlk_id, menu_ctgry_id),
+                    menu:dt_menu!brme_menu_id(menu_id, menu_name, menu_description, menu_type, menu_img_url, menu_gnlk_id, menu_ctgry_id),
                     branch:dt_branch!brme_branch_id(branch_id, branch_name, branch_code, branch_address1, branch_address2, branch_postcode),
                     status:lt_general_status_gsts!brme_status(gsts_id, gsts_code, gsts_description_en, gsts_description_my, gsts_created_date)
                 `)
@@ -67,7 +67,7 @@ export class DtBranchMenuRepository {
                 .from(this.branchMenuTableName)
                 .select(`
                     *,
-                    menu:dt_menu!brme_menu_id(menu_id, menu_name, menu_description, menu_type, menu_img_id, menu_gnlk_id, menu_ctgry_id),
+                    menu:dt_menu!brme_menu_id(menu_id, menu_name, menu_description, menu_type, menu_img_url, menu_gnlk_id, menu_ctgry_id),
                     branch:dt_branch!brme_branch_id(branch_id, branch_name, branch_code, branch_address1, branch_address2, branch_postcode),
                     status:lt_general_status_gsts!brme_status(gsts_id, gsts_code, gsts_description_en, gsts_description_my, gsts_created_date)
                 `)
@@ -91,7 +91,7 @@ export class DtBranchMenuRepository {
                 .from(this.branchMenuTableName)
                 .select(`
                     *,
-                    menu:dt_menu!brme_menu_id(menu_id, menu_name, menu_description, menu_type, menu_img_id, menu_gnlk_id, menu_ctgry_id),
+                    menu:dt_menu!brme_menu_id(menu_id, menu_name, menu_description, menu_type, menu_img_url, menu_gnlk_id, menu_ctgry_id),
                     branch:dt_branch!brme_branch_id(branch_id, branch_name, branch_code, branch_address1, branch_address2, branch_postcode),
                     status:lt_general_status_gsts!brme_status(gsts_id, gsts_code, gsts_description_en, gsts_description_my, gsts_created_date)
                 `)
@@ -116,7 +116,7 @@ export class DtBranchMenuRepository {
                 .insert(branchMenuData)
                 .select(`
                     *,
-                    menu:dt_menu!brme_menu_id(menu_id, menu_name, menu_description, menu_type, menu_img_id, menu_gnlk_id, menu_ctgry_id),
+                    menu:dt_menu!brme_menu_id(menu_id, menu_name, menu_description, menu_type, menu_img_url, menu_gnlk_id, menu_ctgry_id),
                     branch:dt_branch!brme_branch_id(branch_id, branch_name, branch_code, branch_address1, branch_address2, branch_postcode),
                     status:lt_general_status_gsts!brme_status(gsts_id, gsts_code, gsts_description_en, gsts_description_my, gsts_created_date)
                 `)
@@ -142,7 +142,7 @@ export class DtBranchMenuRepository {
                 .eq('brme_id', id)
                 .select(`
                     *,
-                    menu:dt_menu!brme_menu_id(menu_id, menu_name, menu_description, menu_type, menu_img_id, menu_gnlk_id, menu_ctgry_id),
+                    menu:dt_menu!brme_menu_id(menu_id, menu_name, menu_description, menu_type, menu_img_url, menu_gnlk_id, menu_ctgry_id),
                     branch:dt_branch!brme_branch_id(branch_id, branch_name, branch_code, branch_address1, branch_address2, branch_postcode),
                     status:lt_general_status_gsts!brme_status(gsts_id, gsts_code, gsts_description_en, gsts_description_my, gsts_created_date)
                 `)
