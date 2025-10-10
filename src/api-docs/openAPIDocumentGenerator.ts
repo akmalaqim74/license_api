@@ -18,6 +18,9 @@ import { generalLookupRegistry } from "@/api/LtGeneralLookup/LtGeneralLookupRout
 import { generalStatusRegistry } from "@/api/LtGeneralStatus/LtGeneralStatusRouter";
 import { DtBranchRegistry } from "@/api/DtBranch/DtBranchRouter";
 
+//===================== USER =====================
+import { DtUserRegistry } from "@/api/DtUser/DtUserRouter";
+
 export function generateOpenAPIDocument() {
   const registry = new OpenAPIRegistry(
     [
@@ -34,6 +37,7 @@ export function generateOpenAPIDocument() {
       categoryRegistry,
       generalLookupRegistry,
       generalStatusRegistry,
+      DtUserRegistry
     ]
   );
 

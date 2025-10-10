@@ -114,23 +114,26 @@ class DtOrderService {
                 );
             }
 
-            // Fetch prices, apply promos, and calculate totals
+
+            const menuIds = items.map((item: any) => item.orim_brme_id.toString());
+            const branchMenus = await BranchMenu_Repository.findByIds(menuIds);
+            const branchMenuMap = new Map(
+                branchMenus.map(menu => [menu.brme_id.toString(), menu])
+            );
+            const missingIds = menuIds.filter((id: string) => !branchMenuMap.has(id));
+            if (missingIds.length > 0) {
+                return ServiceResponse.failure(
+                    `Menu items not found: ${missingIds.join(', ')}`,
+                    null,
+                    StatusCodes.BAD_REQUEST
+                );
+            }
             let totalAmount = 0;
             let totalDiscountAmount = 0;
             const enrichedItems = [];
 
             for (const item of items) {
-                // Fetch menu item with promo data
-                const branchMenu = await BranchMenu_Repository.findById(item.orim_brme_id.toString());
-
-                if (!branchMenu) {
-                    return ServiceResponse.failure(
-                        `Menu item with ID ${item.orim_brme_id} not found`,
-                        null,
-                        StatusCodes.BAD_REQUEST
-                    );
-                }
-
+                const branchMenu = branchMenuMap.get(item.orim_brme_id.toString())!;
                 const unitPrice = branchMenu.brme_price;
                 let itemDiscount = 0;
 
@@ -156,6 +159,12 @@ class DtOrderService {
                     orim_total_price: itemTotal,
                     orim_customization: item.orim_customization,
                     orim_special_instruction: item.orim_special_instruction,
+                    // Include promotion info for display
+                    promotion: branchMenu.isPromotion === 1 && branchMenu.promotion ? {
+                        mepr_id: branchMenu.promotion.mepr_id,
+                        mepr_percentage: branchMenu.promotion.mepr_percentage,
+                        mepr_description: branchMenu.promotion.mepr_description,
+                    } : null,
                 });
             }
 

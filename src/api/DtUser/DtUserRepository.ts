@@ -1,7 +1,7 @@
 // ================== LIBRARY IMPORTS ==================
 import { supabase } from "@/database/supabase";
 import { logger } from "@/server";
-import bcrypt from "bcrypt";
+import bcrypt from "bcryptjs";
 
 // ================== UTILS IMPORTS ==================
 import { DateUtils } from "@/common/utils/dateUtils";

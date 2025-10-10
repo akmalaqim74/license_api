@@ -34,6 +34,10 @@ import { paymentTransactionRouter } from "@/api/DtPaymentTransaction/DtPaymentTr
 import { categoryRouter } from "@/api/LtCategory/LtCategoryRouter";
 import { generalLookupRouter } from "@/api/LtGeneralLookup/LtGeneralLookupRouter";
 import { generalStatusRouter } from "@/api/LtGeneralStatus/LtGeneralStatusRouter";
+import { DtUserRouter } from "@/api/DtUser/DtUserRouter";
+import { DtUserDetailRouter } from "@/api/DtUserDetail/DtUserDetailRouter";
+import { DtUserLogRouter } from "@/api/DtUserLog/DtUserLogRouter";
+
 
 const logger = pino({ name: "server start" });
 const app: Express = express();
@@ -72,6 +76,9 @@ app.use("/api/v1/payment-transactions", apiKeyAuth, paymentTransactionRouter);
 app.use("/api/v1/categories", apiKeyAuth, categoryRouter);
 app.use("/api/v1/general-lookups", apiKeyAuth, generalLookupRouter);
 app.use("/api/v1/general-statuses", apiKeyAuth, generalStatusRouter);
+app.use("/api/v1/dt-user", apiKeyAuth, DtUserRouter);
+app.use("/api/v1/dt-user-detail", apiKeyAuth, DtUserDetailRouter);
+app.use("/api/v1/dt-user-log", apiKeyAuth, DtUserLogRouter);
 
 // Error handl
 app.use(errorHandler());

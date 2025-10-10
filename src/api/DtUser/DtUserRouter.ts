@@ -3,6 +3,8 @@ import { validateRequest } from "@/common/utils/httpHandlers";
 import { createApiResponse } from "@/api-docs/openAPIResponseBuilders";
 import { OpenAPIRegistry } from "@asteasolutions/zod-to-openapi";
 import express, { type Router } from "express";
+import { extendZodWithOpenApi } from "@asteasolutions/zod-to-openapi";
+extendZodWithOpenApi(z);
 import { z } from "zod";
 
 // ================== CLASS IMPORTS ==================
@@ -137,7 +139,7 @@ DtUserRegistry.registerPath({
                 "application/json": {
                     schema: z.object({
                         provider: z.enum(['google', 'facebook', 'github', 'azure', 'apple']),
-                        redirectTo: z.string().url().optional()
+                        redirectTo: z.string().url().default('{{baseurl}}/api/v1/dt-user/oauth/callback').optional()
                     })
                 }
             }
@@ -162,6 +164,7 @@ DtUserRouter.post(
 );
 
 // ================== OAUTH CALLBACK ==================
+
 DtUserRegistry.registerPath({
     method: "post",
     path: "/api/v1/dt-user/oauth/callback",
@@ -181,8 +184,7 @@ DtUserRegistry.registerPath({
     responses: createApiResponse(
         z.object({
             user: DtUserDtoSchema,
-            token: z.string(),
-            supabaseUser: z.any()
+            token: z.string()
         }),
         "OAuth callback processed successfully"
     )
@@ -196,6 +198,27 @@ DtUserRouter.post(
     User_Controller.oauthCallback
 );
 
+DtUserRegistry.registerPath({
+    method: "get",
+    path: "/api/v1/dt-user/oauth/callback",
+    tags: ["DtUser"],
+    summary: "OAuth callback handler (browser redirect)",
+    responses: {
+        "200": {
+            description: "HTML page that uses AJAX to process OAuth token",
+            content: {
+                "text/html": {
+                    schema: { type: "string" }
+                }
+            }
+        }
+    }
+});
+
+DtUserRouter.get(
+    "/oauth/callback",
+    User_Controller.oauthCallbackGet
+);
 // ================== SIGN OUT ==================
 DtUserRegistry.registerPath({
     method: "post",
