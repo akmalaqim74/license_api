@@ -64,9 +64,14 @@ export const validateRequest = (schema: ZodSchema) => {
         if (schemaShape.includes('body')) validationTarget.body = req.body;
         if (schemaShape.includes('query')) validationTarget.query = req.query;
         if (schemaShape.includes('params')) validationTarget.params = req.params;
+
+        // If no wrapper properties found, validate req.body directly
+        if (Object.keys(validationTarget).length === 0) {
+          validationTarget = req.body;
+        }
       } else {
         // If it's not an object schema, validate just the body
-        validationTarget = { body: req.body };
+        validationTarget = req.body;
       }
 
       const validated = schema.parse(validationTarget);
@@ -76,6 +81,11 @@ export const validateRequest = (schema: ZodSchema) => {
         if ('body' in validated) req.body = validated.body;
         if ('query' in validated) req.query = validated.query;
         if ('params' in validated) req.params = validated.params;
+
+        // If validated data doesn't have wrapper properties, it's the body itself
+        if (!('body' in validated) && !('query' in validated) && !('params' in validated)) {
+          req.body = validated;
+        }
       }
 
       next();

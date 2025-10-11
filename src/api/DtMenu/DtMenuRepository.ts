@@ -156,7 +156,7 @@ export class DtMenuRepository {
             menu_name: data.menu_name,
             menu_gnlk_id: data.menu_gnlk_id,
             menu_type: data.menu_type,
-            menu_img_id: data.menu_img_id,
+            menu_img_url: data.menu_img_url,
             menu_description: data.menu_description,
             menu_ctgry_id: data.menu_ctgry_id,
             general_lookup: data.general_lookup,

@@ -136,8 +136,11 @@ export class DtBranchRepository {
             branch_address: data.branch_address,
             branch_address2: data.branch_address2,
             branch_postcode: data.branch_postcode,
-            branch_img_id: data.branch_img_id,
+            branch_img_url: data.branch_img_url,
             branch_status: data.branch_status,
+            branch_longitude: data.branch_longitude,
+            branch_latitude: data.branch_latitude,
+            branch_phone: data.branch_phone,
         };
     }
 }
