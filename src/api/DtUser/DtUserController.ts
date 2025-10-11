@@ -6,6 +6,7 @@ import { StatusCodes } from "http-status-codes";
 // ================== CLASS IMPORTS ==================
 import { User_Service } from "./DtUserService";
 import { OAuth_Service } from "@/common/services/oauthService";
+import { TemplateRenderer } from "@/common/utils/templateRenderer";
 
 class DtUserController {
     /**
@@ -119,8 +120,8 @@ class DtUserController {
     }
 
     /**
-     * Handle OAuth callback
-     */
+ * Handle OAuth callback - JSON response
+ */
     public oauthCallback: RequestHandler = async (req: Request, res: Response) => {
         try {
             const { access_token } = req.body;
@@ -129,20 +130,35 @@ class DtUserController {
 
             const result = await OAuth_Service.handleOAuthCallback(access_token, ipAddress, userAgent);
 
+            // Return JSON response
             return res.status(StatusCodes.OK).json({
                 success: true,
                 message: "OAuth login successful",
-                data: result,
+                data: {
+                    user: result.user,
+                    token: result.token
+                }
             });
         } catch (error) {
             return res.status(StatusCodes.INTERNAL_SERVER_ERROR).json({
                 success: false,
-                message: "OAuth callback failed",
-                data: null,
+                message: error instanceof Error ? error.message : 'OAuth authentication failed',
+                data: null
             });
         }
-    }
+    };
 
+    public oauthCallbackGet: RequestHandler = async (req: Request, res: Response) => {
+        // Render OAuth processing template (with AJAX)
+        const html = TemplateRenderer.render('oauth/oAuthProcessing.html');
+
+        res.setHeader(
+            'Content-Security-Policy',
+            "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self';"
+        );
+
+        return res.send(html);
+    };
     /**
      * Sign out
      */
