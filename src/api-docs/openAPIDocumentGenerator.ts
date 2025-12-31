@@ -5,21 +5,8 @@ import { z } from "zod";
 extendZodWithOpenApi(z);
 
 import { healthCheckRegistry } from "@/api/healthCheck/healthCheckRouter";
+import { licenseRegistry } from "@/api/license/LicenseRouter";
 
-// New Data Table Registries
-import { branchHourRegistry } from "@/api/DtBranchHour/DtBranchHourRouter";
-import { branchMenuRegistry } from "@/api/DtBranchMenu/DtBranchMenuRouter";
-import { menuRegistry } from "@/api/DtMenu/DtMenuRouter";
-import { menuPromoRegistry } from "@/api/DtMenuPromo/DtMenuPromoRouter";
-import { orderRegistry as dtOrderRegistry } from "@/api/DtOrder/DtOrderRouter";
-import { paymentTransactionRegistry } from "@/api/DtPaymentTransaction/DtPaymentTransactionRouter";
-import { categoryRegistry } from "@/api/LtCategory/LtCategoryRouter";
-import { generalLookupRegistry } from "@/api/LtGeneralLookup/LtGeneralLookupRouter";
-import { generalStatusRegistry } from "@/api/LtGeneralStatus/LtGeneralStatusRouter";
-import { DtBranchRegistry } from "@/api/DtBranch/DtBranchRouter";
-
-//===================== USER =====================
-import { DtUserRegistry } from "@/api/DtUser/DtUserRouter";
 
 export function generateOpenAPIDocument() {
   const registry = new OpenAPIRegistry(
@@ -27,17 +14,7 @@ export function generateOpenAPIDocument() {
       // Original API registries
       healthCheckRegistry,
       // New Data Table registries
-      branchHourRegistry,
-      branchMenuRegistry,
-      DtBranchRegistry,
-      menuRegistry,
-      menuPromoRegistry,
-      dtOrderRegistry,
-      paymentTransactionRegistry,
-      categoryRegistry,
-      generalLookupRegistry,
-      generalStatusRegistry,
-      DtUserRegistry
+      licenseRegistry,
     ]
   );
 

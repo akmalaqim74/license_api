@@ -21,22 +21,9 @@ import { apiKeyAuth } from "./common/middleware/securityMiddleware";
 //public router
 import { openAPIRouter } from "@/api-docs/openAPIRouter";
 import { healthCheckRouter } from "@/api/healthCheck/healthCheckRouter";
+import { licenseRouter } from "@/api/license/LicenseRouter";
 
 
-// New Data Table routers
-import { DtBranchRouter } from "@/api/DtBranch/DtBranchRouter";
-import { branchHourRouter } from "@/api/DtBranchHour/DtBranchHourRouter";
-import { branchMenuRouter } from "@/api/DtBranchMenu/DtBranchMenuRouter";
-import { menuRouter } from "@/api/DtMenu/DtMenuRouter";
-import { menuPromoRouter } from "@/api/DtMenuPromo/DtMenuPromoRouter";
-import { orderRouter as dtOrderRouter } from "@/api/DtOrder/DtOrderRouter";
-import { paymentTransactionRouter } from "@/api/DtPaymentTransaction/DtPaymentTransactionRouter";
-import { categoryRouter } from "@/api/LtCategory/LtCategoryRouter";
-import { generalLookupRouter } from "@/api/LtGeneralLookup/LtGeneralLookupRouter";
-import { generalStatusRouter } from "@/api/LtGeneralStatus/LtGeneralStatusRouter";
-import { DtUserRouter } from "@/api/DtUser/DtUserRouter";
-import { DtUserDetailRouter } from "@/api/DtUserDetail/DtUserDetailRouter";
-import { DtUserLogRouter } from "@/api/DtUserLog/DtUserLogRouter";
 
 
 const logger = pino({ name: "server start" });
@@ -61,24 +48,10 @@ app.use("/docs", openAPIRouter);
 
 // Public Routes
 app.use("/health-check", healthCheckRouter);
+app.use("/api/v1/license", licenseRouter);
 
 
 
-
-// New Data Table Entity Routes
-app.use("/api/v1/dt-branch", apiKeyAuth, DtBranchRouter);
-app.use("/api/v1/branch-hours", apiKeyAuth, branchHourRouter);
-app.use("/api/v1/branch-menus", apiKeyAuth, branchMenuRouter);
-app.use("/api/v1/menus", apiKeyAuth, menuRouter);
-app.use("/api/v1/menu-promos", apiKeyAuth, menuPromoRouter);
-app.use("/api/v1/dt-orders", apiKeyAuth, dtOrderRouter);
-app.use("/api/v1/payment-transactions", apiKeyAuth, paymentTransactionRouter);
-app.use("/api/v1/categories", apiKeyAuth, categoryRouter);
-app.use("/api/v1/general-lookups", apiKeyAuth, generalLookupRouter);
-app.use("/api/v1/general-statuses", apiKeyAuth, generalStatusRouter);
-app.use("/api/v1/dt-user", apiKeyAuth, DtUserRouter);
-app.use("/api/v1/dt-user-detail", apiKeyAuth, DtUserDetailRouter);
-app.use("/api/v1/dt-user-log", apiKeyAuth, DtUserLogRouter);
 
 // Error handl
 app.use(errorHandler());
