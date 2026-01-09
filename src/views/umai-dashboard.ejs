@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UMAI Rembayung Slot Monitor</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #f5f5f5;
+            color: #333;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #7f8c8d;
+            font-size: 14px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #7f8c8d;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .stat-value {
+            font-size: 28px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .status-running {
+            color: #27ae60;
+        }
+
+        .status-stopped {
+            color: #e74c3c;
+        }
+
+        .section {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+
+        .date-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 10px;
+        }
+
+        .date-card {
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .date-closed {
+            background: #fee;
+            color: #c0392b;
+            border: 2px solid #e74c3c;
+        }
+
+        .date-open-no-slots {
+            background: #fef5e7;
+            color: #d68910;
+            border: 2px solid #f39c12;
+        }
+
+        .date-open-has-slots {
+            background: #eafaf1;
+            color: #1e8449;
+            border: 2px solid #27ae60;
+        }
+
+        .slots-list {
+            margin-top: 15px;
+        }
+
+        .slot-item {
+            background: #eafaf1;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            border-left: 4px solid #27ae60;
+        }
+
+        .slot-item h4 {
+            color: #1e8449;
+            margin-bottom: 5px;
+        }
+
+        .slot-item p {
+            margin: 5px 0;
+            font-size: 14px;
+        }
+
+        .slot-item a {
+            color: #3498db;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .slot-item a:hover {
+            text-decoration: underline;
+        }
+
+        .log-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        .log-table th {
+            background: #f8f9fa;
+            padding: 12px;
+            text-align: left;
+            font-size: 13px;
+            color: #7f8c8d;
+            border-bottom: 2px solid #ecf0f1;
+        }
+
+        .log-table td {
+            padding: 12px;
+            border-bottom: 1px solid #ecf0f1;
+            font-size: 14px;
+        }
+
+        .log-table tr:hover {
+            background: #f8f9fa;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .badge-success {
+            background: #d5f4e6;
+            color: #1e8449;
+        }
+
+        .badge-warning {
+            background: #fef5e7;
+            color: #d68910;
+        }
+
+        .badge-error {
+            background: #fadbd8;
+            color: #c0392b;
+        }
+
+        .actions {
+            margin-top: 15px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            margin-right: 10px;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: #3498db;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #2980b9;
+        }
+
+        .btn-secondary {
+            background: #95a5a6;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #7f8c8d;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #7f8c8d;
+        }
+
+        .auto-refresh {
+            font-size: 12px;
+            color: #7f8c8d;
+            margin-top: 10px;
+        }
+
+        .last-update {
+            font-size: 12px;
+            color: #7f8c8d;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>UMAI Rembayung Slot Monitor</h1>
+            <p class="subtitle">Real-time monitoring of restaurant reservation slots</p>
+            <div class="actions">
+                <button class="btn btn-primary" onclick="triggerCheck()">Check Now</button>
+                <button class="btn btn-secondary" onclick="toggleMock()">Toggle Mock Data</button>
+                <a href="/umai/subscribe" class="btn btn-secondary">Subscribe</a>
+            </div>
+        </header>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-label">Status</div>
+                <div class="stat-value <%= status.isRunning ? 'status-running' : 'status-stopped' %>">
+                    <%= status.isRunning ? '● Running' : '○ Stopped' %>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Mock Mode</div>
+                <div class="stat-value">
+                    <%= status.useMockData ? 'ON' : 'OFF' %>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Total Checks</div>
+                <div class="stat-value"><%= status.totalChecks %></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Slots Found</div>
+                <div class="stat-value"><%= status.slotsFoundCount %></div>
+            </div>
+        </div>
+
+        <% if (status.lastCheckTime) { %>
+        <div class="stat-card">
+            <div class="stat-label">Last Check</div>
+            <div class="stat-value" style="font-size: 16px;">
+                <%= new Date(status.lastCheckTime).toLocaleString() %>
+            </div>
+            <% if (status.nextCheckTime) { %>
+            <div class="last-update">
+                Next check: <%= new Date(status.nextCheckTime).toLocaleTimeString() %>
+            </div>
+            <% } %>
+        </div>
+        <% } %>
+
+        <% if (status.availableSlots && status.availableSlots.length > 0) { %>
+        <div class="section">
+            <div class="section-title">🎉 Available Slots</div>
+            <div class="slots-list">
+                <% status.availableSlots.forEach(slot => { %>
+                <div class="slot-item">
+                    <h4><%= slot.sessionName %></h4>
+                    <p><strong>Date:</strong> <%= slot.date %></p>
+                    <p><strong>Time:</strong> <%= slot.time %></p>
+                    <p><strong>Guests:</strong> Up to <%= slot.guestsLimit %></p>
+                    <p><a href="<%= slot.bookingUrl %>" target="_blank">Book Now →</a></p>
+                </div>
+                <% }); %>
+            </div>
+        </div>
+        <% } %>
+
+        <div class="section">
+            <div class="section-title">Monitored Dates</div>
+            <% if (monitoredDates && monitoredDates.length > 0) { %>
+            <div class="date-grid">
+                <% monitoredDates.forEach(date => { %>
+                <div class="date-card date-<%= date.status.replace(/_/g, '-') %>">
+                    <div style="font-weight: 600;"><%= date.date %></div>
+                    <div style="font-size: 11px; margin-top: 4px;">
+                        <%= date.status.replace(/_/g, ' ').toUpperCase() %>
+                    </div>
+                </div>
+                <% }); %>
+            </div>
+            <% } else { %>
+            <div class="empty-state">
+                No dates currently monitored. Check will start automatically.
+            </div>
+            <% } %>
+        </div>
+
+        <div class="section">
+            <div class="section-title">Recent Activity</div>
+            <div class="auto-refresh">Auto-refreshes every 10 seconds</div>
+            <% if (logs && logs.length > 0) { %>
+            <table class="log-table">
+                <thead>
+                    <tr>
+                        <th>Time</th>
+                        <th>Dates Checked</th>
+                        <th>Slots Found</th>
+                        <th>Duration</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% logs.forEach(log => { %>
+                    <tr>
+                        <td><%= new Date(log.checked_at).toLocaleTimeString() %></td>
+                        <td><%= log.dates_checked ? log.dates_checked.length : 0 %> dates</td>
+                        <td>
+                            <% if (log.slots_found > 0) { %>
+                                <span class="badge badge-success"><%= log.slots_found %> found</span>
+                            <% } else { %>
+                                <span class="badge badge-warning">None</span>
+                            <% } %>
+                        </td>
+                        <td><%= log.execution_time_ms %>ms</td>
+                        <td>
+                            <% if (log.error_message) { %>
+                                <span class="badge badge-error">Error</span>
+                            <% } else { %>
+                                <span class="badge badge-success">OK</span>
+                            <% } %>
+                        </td>
+                    </tr>
+                    <% }); %>
+                </tbody>
+            </table>
+            <% } else { %>
+            <div class="empty-state">
+                No activity logs yet. Checks will appear here.
+            </div>
+            <% } %>
+        </div>
+    </div>
+
+    <script>
+        // Auto-refresh every 10 seconds
+        setTimeout(() => {
+            window.location.reload();
+        }, 10000);
+
+        async function triggerCheck() {
+            try {
+                const response = await fetch('/umai/api/check-now');
+                const result = await response.json();
+                alert(result.message);
+                setTimeout(() => window.location.reload(), 2000);
+            } catch (error) {
+                alert('Error triggering check');
+            }
+        }
+
+        async function toggleMock() {
+            try {
+                const response = await fetch('/umai/api/toggle-mock');
+                const result = await response.json();
+                alert(result.message);
+                setTimeout(() => window.location.reload(), 1000);
+            } catch (error) {
+                alert('Error toggling mock mode');
+            }
+        }
+    </script>
+</body>
+</html>
